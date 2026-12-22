@@ -1326,14 +1326,15 @@
           : '') ||
         '';
 
-      let pos = '';
+      const posList = [];
       let meaningEn = '';
       let example = '';
 
       if (Array.isArray(entry.meanings)) {
         for (const m of entry.meanings) {
           if (!m || !Array.isArray(m.definitions) || !m.definitions.length) continue;
-          if (!pos && m.partOfSpeech) pos = m.partOfSpeech;
+          const p = String(m.partOfSpeech || '').trim();
+          if (p && !posList.includes(p)) posList.push(p);
           if (!meaningEn && m.definitions[0].definition) {
             meaningEn = m.definitions[0].definition.trim();
           }
@@ -1341,11 +1342,10 @@
             const withEx = m.definitions.find((d) => d && d.example);
             if (withEx) example = withEx.example.trim();
           }
-          if (pos && meaningEn && example) break;
         }
       }
 
-      return { phonetic: phonetic.trim(), pos: pos.trim(), meaning_en: meaningEn, example };
+      return { phonetic: phonetic.trim(), pos: posList.join(' / '), meaning_en: meaningEn, example };
     }
 
     async function lookupTranslation(term) {
@@ -1737,9 +1737,7 @@
           : `<div class="meaning-zh">${escapeHtml(item.meaning_zh)}</div>`
         : '';
 
-      const enHtml = item.meaning_en
-        ? `<p class="meaning-en">${escapeHtml(item.meaning_en)}</p>`
-        : '';
+      const enHtml = '';
 
       const exampleHtml =
         item.example || item.example_zh || item.source
