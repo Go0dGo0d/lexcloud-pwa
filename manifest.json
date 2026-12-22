@@ -1,0 +1,22 @@
+{
+  "name": "LexCloud",
+  "short_name": "LexCloud",
+  "display": "standalone",
+  "start_url": "./",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='192'%20height='192'%20viewBox='0%200%20192%20192'%3E%3Crect%20width='192'%20height='192'%20rx='42'%20fill='%237c5234'/%3E%3Crect%20x='44'%20y='38'%20width='104'%20height='116'%20rx='12'%20fill='none'%20stroke='%23f7f5f0'%20stroke-width='10'/%3E%3Cline%20x1='66'%20y1='38'%20x2='66'%20y2='154'%20stroke='%23f7f5f0'%20stroke-width='8'/%3E%3Ctext%20x='107'%20y='116'%20text-anchor='middle'%20font-family='Georgia,serif'%20font-size='58'%20font-weight='700'%20fill='%23f7f5f0'%3EL%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'%20viewBox='0%200%20192%20192'%3E%3Crect%20width='192'%20height='192'%20rx='42'%20fill='%237c5234'/%3E%3Crect%20x='44'%20y='38'%20width='104'%20height='116'%20rx='12'%20fill='none'%20stroke='%23f7f5f0'%20stroke-width='10'/%3E%3Cline%20x1='66'%20y1='38'%20x2='66'%20y2='154'%20stroke='%23f7f5f0'%20stroke-width='8'/%3E%3Ctext%20x='107'%20y='116'%20text-anchor='middle'%20font-family='Georgia,serif'%20font-size='58'%20font-weight='700'%20fill='%23f7f5f0'%3EL%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LexCloud">
+  <title>LexCloud</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20192%20192'%3E%3Crect%20width='192'%20height='192'%20rx='42'%20fill='%237c5234'/%3E%3Crect%20x='44'%20y='38'%20width='104'%20height='116'%20rx='12'%20fill='none'%20stroke='%23f7f5f0'%20stroke-width='10'/%3E%3Cline%20x1='66'%20y1='38'%20x2='66'%20y2='154'%20stroke='%23f7f5f0'%20stroke-width='8'/%3E%3Ctext%20x='107'%20y='116'%20text-anchor='middle'%20font-family='Georgia,serif'%20font-size='58'%20font-weight='700'%20fill='%23f7f5f0'%3EL%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --border: #e6dfd4;
+      --border-strong: #d4c8b8;
+      --text: #2b231d;
+      --text-muted: #6c6054;
+      --text-subtle: #988b7d;
+      --accent: #7c5234;
+      --accent-hover: #654128;
+      --accent-soft: #f3ebe2;
+      --new-fg: #a44a1f;
+      --new-bg: #fdf1ea;
+      --fuzzy-fg: #44627e;
+      --fuzzy-bg: #edf3f8;
+      --mastered-fg: #346648;
+      --mastered-bg: #ebf4ee;
+      --danger: #b43c32;
+      --danger-bg: #fceeed;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(43, 35, 29, 0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    .hidden { display: none !important; }
+
+    /* Auth */
+    .auth-shell {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 6px 24px rgba(43, 35, 29, 0.06);
+    }
+
+    .auth-brand {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-sub {
+      margin: 0 0 22px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 82, 52, 0.12);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 68px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: #bfa992;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 9px;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--text);
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 10px 14px;
+    }
+
+    .auth-footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .notice {
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .notice-warn {
+      background: var(--new-bg);
+      color: var(--new-fg);
+      border: 1px solid #f2d3be;
+    }
+
+    .notice-err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #f0cbc8;
+    }
+
+    .notice-ok {
+      background: var(--mastered-bg);
+      color: var(--mastered-fg);
+      border: 1px solid #c9e1d1;
+    }
+
+    /* App Layout */
+    .app-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .account-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .account-email {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-width: 185px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mastered-fg);
+      flex-shrink: 0;
+    }
+
+    .sync-dot.syncing { background: #c58a2b; }
+    .sync-dot.offline { background: #9b9288; }
+    .sync-dot.error { background: var(--danger); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 32px 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 82, 52, 0.11);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .search-clear:hover {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .suggest-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 5px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      box-shadow: 0 10px 28px rgba(43, 35, 29, 0.12);
+      z-index: 30;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+
+    .suggest-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .suggest-item:hover, .suggest-item.active {
+      background: var(--accent-soft);
+    }
+
+    .suggest-term {
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      flex-shrink: 0;
+      max-width: 55%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .suggest-zh {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .filter-btn:hover { color: var(--text); }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .filter-count {
+      font-size: 0.75rem;
+      opacity: 0.78;
+      margin-left: 2px;
+    }
+
+    .utility-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-toggle.active {
+      background: var(--accent-soft);
+      border-color: #d6beaa;
+      color: var(--accent);
+    }
+
+    /* Vocab List & Cards */
+    .vocab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vocab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px 14px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      min-width: 0;
+    }
+
+    .vocab-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .vocab-card.is-highlighted {
+      animation: cardPulse 2.2s ease;
+    }
+
+    @keyframes cardPulse {
+      0% { box-shadow: 0 0 0 0 rgba(124, 82, 52, 0.35); border-color: var(--accent); }
+      25% { box-shadow: 0 0 0 5px rgba(124, 82, 52, 0.18); border-color: var(--accent); }
+      100% { box-shadow: var(--shadow); border-color: var(--border); }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .term-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .term-title {
+      font-family: var(--serif);
+      font-size: 1.46rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+      margin: 0;
+      letter-spacing: -0.01em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--accent);
+      padding: 0;
+      flex-shrink: 0;
+      align-self: center;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .speak-btn:hover {
+      background: var(--accent-soft);
+      border-color: #d6beaa;
+    }
+
+    .speak-btn.speaking {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: scale(1.06);
+    }
+
+    .phonetic {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .pos-tag {
+      display: inline-block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.8rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-subtle);
+      padding: 5px 7px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .icon-btn.del:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .meaning-zh {
+      font-size: 0.97rem;
+      font-weight: 500;
+      color: var(--text);
+      margin: 4px 0 6px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .meaning-zh.masked {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-subtle);
+      font-size: 0.84rem;
+      font-weight: 400;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .meaning-zh.masked:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .meaning-en {
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .example-box {
+      margin: 8px 0 10px;
+      padding: 6px 0 6px 11px;
+      border-left: 2px solid var(--border-strong);
+      font-family: var(--serif);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .example-source {
+      display: inline-block;
+      margin-left: 6px;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f0ebe2;
+    }
+
+    .status-switch {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .status-pill:hover { border-color: var(--border-strong); color: var(--text); }
+
+    .status-pill.active-new {
+      background: var(--new-bg);
+      border-color: #ebccb5;
+      color: var(--new-fg);
+    }
+
+    .status-pill.active-fuzzy {
+      background: var(--fuzzy-bg);
+      border-color: #c5d6e6;
+      color: var(--fuzzy-fg);
+    }
+
+    .status-pill.active-mastered {
+      background: var(--mastered-bg);
+      border-color: #bddac7;
+      color: var(--mastered-fg);
+    }
+
+    .card-date {
+      font-size: 0.76rem;
+      color: var(--text-subtle);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .empty-state p {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 27, 21, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 470px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 16px 42px rgba(34, 27, 21, 0.22);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .input-row .input { flex: 1; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hint-text {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      margin-top: 4px;
+    }
+
+    .manual-toggle-row {
+      margin: 2px 0 12px;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      max-width: calc(100vw - 28px);
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #fff;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.err { background: var(--danger); }
+
+    @media (max-width: 600px) {
+      .app-wrap { padding: 12px 12px 44px; }
+      .vocab-card { padding: 14px 14px 12px; }
+      .term-title { font-size: 1.32rem; }
+      .account-email { max-width: 130px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .toolbar-controls { gap: 8px; }
+      .filter-group { width: 100%; justify-content: space-between; }
+      .filter-btn { flex: 1; text-align: center; padding: 6px 4px; }
+      .utility-group { width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login View -->
+  <section id="auth-view" class="auth-shell">
+    <div class="auth-card">
+      <h1 class="auth-brand">LexCloud</h1>
+      <p class="auth-sub">云端英文生词本</p>
+      <div id="config-warning" class="notice notice-warn hidden">
+        请先在 <code>index.html</code> 顶部填入你的 <code>SUPABASE_URL</code> 与 <code>SUPABASE_ANON_KEY</code>。
+      </div>
+      <div id="auth-msg" class="notice hidden"></div>
+      <form id="auth-form" autocomplete="on">
+        <div class="field">
+          <label for="auth-email">邮箱</label>
+          <input id="auth-email" class="input" type="email" required autocomplete="email" placeholder="name@example.com">
+        </div>
+        <div class="field">
+          <label for="auth-password">密码</label>
+          <input id="auth-password" class="input" type="password" required minlength="6" autocomplete="current-password" placeholder="至少 6 位密码">
+        </div>
+        <button id="auth-submit" class="btn btn-primary btn-block" type="submit">登录</button>
+      </form>
+      <div class="auth-footer">
+        <button id="auth-mode-toggle" class="link-btn" type="button">没有账号？注册新账号</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App View -->
+  <main id="app-view" class="app-wrap hidden">
+    <header class="topbar">
+      <h1 class="brand">LexCloud</h1>
+      <div class="account-bar">
+        <span id="user-email" class="account-email"></span>
+        <button id="sync-btn" class="sync-pill" type="button" title="点击重新同步">
+          <span id="sync-dot" class="sync-dot"></span>
+          <span id="sync-text">已同步</span>
+        </button>
+        <button id="logout-btn" class="btn btn-ghost" type="button">退出</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="工具栏">
+      <div class="toolbar-row">
+        <div id="search-wrap" class="search-wrap">
+          <input id="search-input" class="search-input" type="search" placeholder="搜索生词或释义，点选联想直达…" autocomplete="off" aria-label="搜索生词">
+          <button id="search-clear" class="search-clear hidden" type="button" aria-label="清空搜索">×</button>
+          <div id="suggest-list" class="suggest-list hidden" role="listbox"></div>
+        </div>
+        <button id="open-add-btn" class="btn btn-primary" type="button">+ Add Word</button>
+      </div>
+
+      <div class="toolbar-controls">
+        <div id="status-filters" class="filter-group" role="tablist" aria-label="状态筛选">
+          <button class="filter-btn active" type="button" data-filter="all">全部<span class="filter-count" data-count="all"></span></button>
+          <button class="filter-btn" type="button" data-filter="new">未掌握<span class="filter-count" data-count="new"></span></button>
+          <button class="filter-btn" type="button" data-filter="fuzzy">模糊<span class="filter-count" data-count="fuzzy"></span></button>
+          <button class="filter-btn" type="button" data-filter="mastered">已掌握<span class="filter-count" data-count="mastered"></span></button>
+        </div>
+
+        <div class="utility-group">
+          <button id="toggle-zh-btn" class="btn btn-toggle" type="button">隐藏中文</button>
+          <button id="export-txt-btn" class="btn" type="button">TXT</button>
+          <button id="export-json-btn" class="btn" type="button">JSON</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="vocab-list" class="vocab-list" aria-live="polite"></section>
+    <div id="empty-state" class="empty-state hidden">
+      <p id="empty-text">还没有生词，点击右上角 + Add Word 开始记录。</p>
+    </div>
+  </main>
+
+  <!-- Add Word Modal -->
+  <div id="add-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="add-modal-title" class="modal-title">添加生词</h2>
+        <button id="close-add-btn" class="btn btn-ghost" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="add-notice" class="notice hidden"></div>
+      <form id="add-form">
+        <div class="field">
+          <label for="add-term">英文词条</label>
+          <div class="input-row">
+            <input id="add-term" class="input" type="text" required placeholder="输入单词或短语，如 ephemeral">
+            <button id="paste-btn" class="btn" type="button">从剪贴板粘贴</button>
+          </div>
+          <div id="paste-hint" class="hint-text">自动清洗多余空格、标点与序号；提交后自动查询音标与中英释义。</div>
+        </div>
+
+        <div class="field">
+          <label for="add-example">例句（可选）</label>
+          <textarea id="add-example" class="textarea" placeholder="留空时将尝试自动填入词典例句"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="add-source">出处（可选）</label>
+          <input id="add-source" class="input" type="text" placeholder="如 The Economist / 播客 / 书名">
+        </div>
+
+        <div class="manual-toggle-row">
+          <button id="toggle-manual-btn" class="link-btn" type="button">展开手动填写音标与释义</button>
+        </div>
+
+        <div id="manual-fields" class="hidden">
+          <div class="grid-2">
+            <div class="field">
+              <label for="add-phonetic">音标</label>
+              <input id="add-phonetic" class="input" type="text" placeholder="/ɪˈfem.ər.əl/">
+            </div>
+            <div class="field">
+              <label for="add-pos">词性</label>
+              <input id="add-pos" class="input" type="text" placeholder="adj. / noun / verb">
+            </div>
+          </div>
+          <div class="field">
+            <label for="add-zh">中文释义</label>
+            <input id="add-zh" class="input" type="text" placeholder="简明中文含义">
+          </div>
+          <div class="field">
+            <label for="add-en">英文释义</label>
+            <textarea id="add-en" class="textarea" placeholder="Concise English definition"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button id="cancel-add-btn" class="btn" type="button">取消</button>
+          <button id="add-submit" class="btn btn-primary" type="submit">查询并保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Word Modal -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="edit-modal-title" class="modal-title">编辑生词</h2>
+        <button id="close-edit-btn" class="btn btn-ghost" type="button" aria-label="关闭">×</button>
+      </div>
+      <form id="edit-form">
+        <input id="edit-id" type="hidden">
+        <div class="field">
+          <label for="edit-term">英文词条</label>
+          <input id="edit-term" class="input" type="text" required>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="edit-phonetic">音标</label>
+            <input id="edit-phonetic" class="input" type="text">
+          </div>
+          <div class="field">
+            <label for="edit-pos">词性</label>
+            <input id="edit-pos" class="input" type="text">
+          </div>
+        </div>
+        <div class="field">
+          <label for="edit-zh">中文释义</label>
+          <input id="edit-zh" class="input" type="text">
+        </div>
+        <div class="field">
+          <label for="edit-en">英文释义</label>
+          <textarea id="edit-en" class="textarea"></textarea>
+        </div>
+        <div class="field">
+          <label for="edit-example">例句</label>
+          <textarea id="edit-example" class="textarea"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="edit-source">出处</label>
+            <input id="edit-source" class="input" type="text">
+          </div>
+          <div class="field">
+            <label for="edit-status">掌握状态</label>
+            <select id="edit-status" class="select">
+              <option value="new">未掌握</option>
+              <option value="fuzzy">模糊</option>
+              <option value="mastered">已掌握</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button id="cancel-edit-btn" class="btn" type="button">取消</button>
+          <button id="edit-submit" class="btn btn-primary" type="submit">保存修改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal" style="max-width: 360px;">
+      <div class="modal-head">
+        <h2 id="delete-modal-title" class="modal-title">删除词条</h2>
+        <button id="close-delete-btn" class="btn btn-ghost" type="button" aria-label="关闭">×</button>
+      </div>
+      <p style="margin: 0 0 16px; color: var(--text-muted); font-size: 0.92rem;">
+        确定删除 <strong id="delete-term-label" style="font-family: var(--serif); color: var(--text);"></strong>？删除后无法恢复。
+      </p>
+      <div class="modal-foot">
+        <button id="cancel-delete-btn" class="btn" type="button">取消</button>
+        <button id="confirm-delete-btn" class="btn btn-danger" type="button">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SUPABASE_URL = 'https://byckmfzfzkmyrgyynikq.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_sBMPAek-WMUuvnXdCfSQhg_ka2HzX3k';
+    const TABLE_NAME = 'vocab_items';
+
+    const OFFLINE_CACHE_KEY = 'lexcloud_cache_v1';
+
+    function saveOfflineCache(userId, items) {
+      try {
+        localStorage.setItem(OFFLINE_CACHE_KEY, JSON.stringify({ userId, items, savedAt: Date.now() }));
+      } catch {}
+    }
+
+    function loadOfflineCache(userId) {
+      try {
+        const raw = localStorage.getItem(OFFLINE_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.userId === userId && Array.isArray(parsed.items)) {
+          return parsed.items;
+        }
+      } catch {}
+      return null;
+    }
+
+
+    const STATUS_LABELS = {
+      new: '未掌握',
+      fuzzy: '模糊',
+      mastered: '已掌握'
+    };
+
+    const state = {
+      sb: null,
+      user: null,
+      isSignUp: false,
+      items: [],
+      filter: 'all',
+      searchQuery: '',
+      hideChinese: false,
+      peekedIds: new Set(),
+      activeSuggestIdx: -1,
+      suggestItems: [],
+      manualMode: false,
+      pendingDeleteId: null,
+      toastTimer: null
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    }
+
+    function isSupabaseConfigured() {
+      return (
+        SUPABASE_URL &&
+        SUPABASE_ANON_KEY &&
+        !SUPABASE_URL.includes('YOUR_PROJECT') &&
+        !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')
+      );
+    }
+
+    function initSupabase() {
+      if (!window.supabase || !isSupabaseConfigured()) return null;
+      try {
+        return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      } catch {
+        return null;
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function cleanTerm(raw) {
+      const firstLine = String(raw || '')
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .find((s) => s.length > 0) || '';
+      return firstLine
+        .replace(/^[\s]*[\[(（]?\d+[\])）\.、:：\-]+[\s]*/, '')
+        .replace(/^[\s]*[•·*—–\-]+[\s]*/, '')
+        .replace(/^[\s"'`“”‘’()\[\]{}.,;:!?—–\-/\\]+/, '')
+        .replace(/[\s"'`“”‘’()\[\]{}.,;:!?—–\-/\\]+$/, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${d.getFullYear()}-${m}-${day}`;
+    }
+
+    function showToast(msg, isError = false) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.classList.toggle('err', isError);
+      el.classList.add('show');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function setSyncStatus(mode, label) {
+      const dot = $('#sync-dot');
+      dot.className = 'sync-dot';
+      if (mode !== 'ok') dot.classList.add(mode);
+      $('#sync-text').textContent = label;
+    }
+
+    function showAuthNotice(msg, type = 'err') {
+      const box = $('#auth-msg');
+      if (!msg) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.textContent = msg;
+      box.className = `notice notice-${type}`;
+    }
+
+    function showAddNotice(msg, type = 'warn') {
+      const box = $('#add-notice');
+      if (!msg) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.textContent = msg;
+      box.className = `notice notice-${type}`;
+    }
+
+    async function fetchWithTimeout(url, timeoutMs = 7000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function lookupDictionary(term) {
+      const res = await fetchWithTimeout(
+        `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(term)}`
+      );
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!Array.isArray(data) || !data.length) return null;
+
+      const entry = data[0];
+      const phonetic =
+        entry.phonetic ||
+        (Array.isArray(entry.phonetics)
+          ? (entry.phonetics.find((p) => p && p.text) || {}).text
+          : '') ||
+        '';
+
+      let pos = '';
+      let meaningEn = '';
+      let example = '';
+
+      if (Array.isArray(entry.meanings)) {
+        for (const m of entry.meanings) {
+          if (!m || !Array.isArray(m.definitions) || !m.definitions.length) continue;
+          if (!pos && m.partOfSpeech) pos = m.partOfSpeech;
+          if (!meaningEn && m.definitions[0].definition) {
+            meaningEn = m.definitions[0].definition.trim();
+          }
+          if (!example) {
+            const withEx = m.definitions.find((d) => d && d.example);
+            if (withEx) example = withEx.example.trim();
+          }
+          if (pos && meaningEn && example) break;
+        }
+      }
+
+      return { phonetic: phonetic.trim(), pos: pos.trim(), meaning_en: meaningEn, example };
+    }
+
+    async function lookupTranslation(term) {
+      const res = await fetchWithTimeout(
+        `https://api.mymemory.translated.net/get?q=${encodeURIComponent(term)}&langpair=en|zh-CN`
+      );
+      if (!res.ok) return '';
+      const data = await res.json();
+      if (!data || Number(data.responseStatus) !== 200) return '';
+      const text = String(data.responseData?.translatedText || '').trim();
+      if (!text || /MYMEMORY WARNING|INVALID/i.test(text)) return '';
+      if (text.toLowerCase() === term.toLowerCase()) return '';
+      return text.replace(/[。\.]+$/, '').trim();
+    }
+
+    async function lookupWordMetadata(term) {
+      const [dictRes, zhRes] = await Promise.allSettled([
+        lookupDictionary(term),
+        lookupTranslation(term)
+      ]);
+      const dict = dictRes.status === 'fulfilled' && dictRes.value ? dictRes.value : {};
+      const zh = zhRes.status === 'fulfilled' ? zhRes.value : '';
+      return {
+        phonetic: dict.phonetic || '',
+        pos: dict.pos || '',
+        meaning_en: dict.meaning_en || '',
+        meaning_zh: zh || '',
+        example: dict.example || ''
+      };
+    }
+
+    /* Auth Flow */
+    function toggleAuthMode() {
+      state.isSignUp = !state.isSignUp;
+      $('#auth-submit').textContent = state.isSignUp ? '注册并登录' : '登录';
+      $('#auth-password').autocomplete = state.isSignUp ? 'new-password' : 'current-password';
+      $('#auth-mode-toggle').textContent = state.isSignUp
+        ? '已有账号？返回登录'
+        : '没有账号？注册新账号';
+      showAuthNotice('');
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      if (!state.sb) {
+        showAuthNotice('Supabase 尚未配置，请先在文件顶部填写连接信息。', 'warn');
+        return;
+      }
+
+      const email = $('#auth-email').value.trim();
+      const password = $('#auth-password').value;
+      const btn = $('#auth-submit');
+      btn.disabled = true;
+      showAuthNotice('');
+
+      try {
+        if (state.isSignUp) {
+          const { data, error } = await state.sb.auth.signUp({ email, password });
+          if (error) throw error;
+          if (!data.session) {
+            showAuthNotice('注册成功，请查收邮箱验证链接后再登录。', 'ok');
+          }
+        } else {
+          const { error } = await state.sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+        }
+      } catch (err) {
+        showAuthNotice(err.message || '认证失败，请检查邮箱与密码。', 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleLogout() {
+      if (!state.sb) return;
+      await state.sb.auth.signOut();
+      state.user = null;
+      state.items = [];
+      state.peekedIds.clear();
+      $('#auth-password').value = '';
+      applyAuthState(null);
+    }
+
+    function applyAuthState(session) {
+      const nextUser = session?.user || null;
+      const prevId = state.user?.id || null;
+      state.user = nextUser;
+
+      if (!nextUser) {
+        $('#app-view').classList.add('hidden');
+        $('#auth-view').classList.remove('hidden');
+        return;
+      }
+
+      $('#auth-view').classList.add('hidden');
+      $('#app-view').classList.remove('hidden');
+      $('#user-email').textContent = nextUser.email || '';
+
+      if (prevId !== nextUser.id) {
+        loadVocab();
+      }
+    }
+
+    /* Supabase CRUD */
+    async function loadVocab() {
+      if (!state.sb || !state.user) return;
+      if (!navigator.onLine) {
+        const cached = loadOfflineCache(state.user.id);
+        if (cached) {
+          state.items = cached;
+          renderFilterCounts();
+          renderList();
+        }
+        setSyncStatus('offline', '离线缓存');
+        return;
+      }
+      setSyncStatus('syncing', '同步中…');
+      try {
+        const { data, error } = await state.sb
+          .from(TABLE_NAME)
+          .select('*')
+          .eq('user_id', state.user.id)
+          .order('updated_at', { ascending: false });
+        if (error) throw error;
+        state.items = Array.isArray(data) ? data : [];
+        saveOfflineCache(state.user.id, state.items);
+        setSyncStatus('ok', '已同步');
+        renderFilterCounts();
+        renderList();
+      } catch (err) {
+        const cached = loadOfflineCache(state.user.id);
+        if (cached && !state.items.length) {
+          state.items = cached;
+          setSyncStatus('offline', '离线缓存');
+          renderFilterCounts();
+          renderList();
+          showToast('当前离线，已加载本地只读缓存');
+        } else {
+          setSyncStatus('error', '同步异常');
+          showToast(`读取失败：${err.message || '网络异常'}`, true);
+        }
+      }
+    }
+
+    async function upsertVocabItem(payload) {
+      const escaped = payload.term.replace(/[%_\\]/g, '\\$&');
+      const { data: candidates, error: findErr } = await state.sb
+        .from(TABLE_NAME)
+        .select('*')
+        .eq('user_id', state.user.id)
+        .ilike('term', escaped);
+      if (findErr) throw findErr;
+
+      const existing = (candidates || []).find(
+        (row) => String(row.term || '').toLowerCase() === payload.term.toLowerCase()
+      );
+      const now = new Date().toISOString();
+
+      if (existing) {
+        const updates = {
+          term: payload.term,
+          phonetic: payload.phonetic || existing.phonetic || '',
+          pos: payload.pos || existing.pos || '',
+          meaning_en: payload.meaning_en || existing.meaning_en || '',
+          meaning_zh: payload.meaning_zh || existing.meaning_zh || '',
+          example: payload.example || existing.example || '',
+          source: payload.source || existing.source || '',
+          updated_at: now
+        };
+        const { error: updErr } = await state.sb
+          .from(TABLE_NAME)
+          .update(updates)
+          .eq('id', existing.id)
+          .eq('user_id', state.user.id);
+        if (updErr) throw updErr;
+        return { updated: true };
+      }
+
+      const row = {
+        user_id: state.user.id,
+        term: payload.term,
+        phonetic: payload.phonetic || '',
+        pos: payload.pos || '',
+        meaning_en: payload.meaning_en || '',
+        meaning_zh: payload.meaning_zh || '',
+        example: payload.example || '',
+        source: payload.source || '',
+        status: 'new',
+        updated_at: now
+      };
+      const { error: insErr } = await state.sb.from(TABLE_NAME).insert(row);
+      if (insErr) throw insErr;
+      return { updated: false };
+    }
+
+    async function updateVocabStatus(id, nextStatus) {
+      const target = state.items.find((item) => String(item.id) === String(id));
+      if (!target || target.status === nextStatus) return;
+
+      const prevStatus = target.status;
+      target.status = nextStatus;
+      renderFilterCounts();
+      renderList();
+      setSyncStatus('syncing', '同步中…');
+
+      try {
+        const { error } = await state.sb
+          .from(TABLE_NAME)
+          .update({ status: nextStatus, updated_at: new Date().toISOString() })
+          .eq('id', target.id)
+          .eq('user_id', state.user.id);
+        if (error) throw error;
+        setSyncStatus('ok', '已同步');
+      } catch (err) {
+        target.status = prevStatus;
+        renderFilterCounts();
+        renderList();
+        setSyncStatus('error', '同步异常');
+        showToast(`状态更新失败：${err.message || '请重试'}`, true);
+      }
+    }
+
+    async function updateVocabItem(id, payload) {
+      const duplicate = state.items.find(
+        (item) =>
+          String(item.id) !== String(id) &&
+          String(item.term || '').toLowerCase() === payload.term.toLowerCase()
+      );
+      if (duplicate) {
+        throw new Error(`词条「${payload.term}」已存在`);
+      }
+
+      setSyncStatus('syncing', '同步中…');
+      const { error } = await state.sb
+        .from(TABLE_NAME)
+        .update({
+          ...payload,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', id)
+        .eq('user_id', state.user.id);
+      if (error) {
+        setSyncStatus('error', '同步异常');
+        throw error;
+      }
+      await loadVocab();
+    }
+
+    async function deleteVocabItem(id) {
+      setSyncStatus('syncing', '同步中…');
+      const { error } = await state.sb
+        .from(TABLE_NAME)
+        .delete()
+        .eq('id', id)
+        .eq('user_id', state.user.id);
+      if (error) {
+        setSyncStatus('error', '同步异常');
+        throw error;
+      }
+      state.items = state.items.filter((item) => String(item.id) !== String(id));
+      state.peekedIds.delete(String(id));
+      setSyncStatus('ok', '已同步');
+      renderFilterCounts();
+      renderList();
+    }
+
+    /* Rendering & Filtering */
+    function getFilteredItems() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.items.filter((item) => {
+        const status = item.status || 'new';
+        if (state.filter !== 'all' && status !== state.filter) return false;
+        if (!q) return true;
+        return (
+          String(item.term || '').toLowerCase().includes(q) ||
+          String(item.meaning_zh || '').toLowerCase().includes(q) ||
+          String(item.meaning_en || '').toLowerCase().includes(q) ||
+          String(item.example || '').toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderFilterCounts() {
+      const counts = { all: state.items.length, new: 0, fuzzy: 0, mastered: 0 };
+      for (const item of state.items) {
+        const key = STATUS_LABELS[item.status] ? item.status : 'new';
+        counts[key] += 1;
+      }
+      for (const key of Object.keys(counts)) {
+        const span = document.querySelector(`[data-count="${key}"]`);
+        if (span) span.textContent = counts[key] ? ` ${counts[key]}` : '';
+      }
+    }
+
+    function renderList() {
+      const listEl = $('#vocab-list');
+      const emptyEl = $('#empty-state');
+      const items = getFilteredItems();
+
+      if (!items.length) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        $('#empty-text').textContent = state.items.length
+          ? '当前筛选条件下没有匹配的生词。'
+          : '还没有生词，点击右上角 + Add Word 开始记录。';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = items.map((item) => renderCardHtml(item)).join('');
+    }
+
+    function renderCardHtml(item) {
+      const id = escapeHtml(item.id);
+      const status = STATUS_LABELS[item.status] ? item.status : 'new';
+      const isMasked = state.hideChinese && !state.peekedIds.has(String(item.id));
+      const zhHtml = item.meaning_zh
+        ? isMasked
+          ? `<div class="meaning-zh masked" data-action="peek" data-id="${id}" title="点击查看中文">点击显示中文释义</div>`
+          : `<div class="meaning-zh">${escapeHtml(item.meaning_zh)}</div>`
+        : '';
+
+      const enHtml = item.meaning_en
+        ? `<p class="meaning-en">${escapeHtml(item.meaning_en)}</p>`
+        : '';
+
+      const exampleHtml =
+        item.example || item.source
+          ? `<div class="example-box">${item.example ? escapeHtml(item.example) : ''}${
+              item.source ? `<span class="example-source">— ${escapeHtml(item.source)}</span>` : ''
+            }</div>`
+          : '';
+
+      const statusButtons = ['new', 'fuzzy', 'mastered']
+        .map((key) => {
+          const activeClass = status === key ? ` active-${key}` : '';
+          return `<button class="status-pill${activeClass}" type="button" data-action="status" data-id="${id}" data-status="${key}">${STATUS_LABELS[key]}</button>`;
+        })
+        .join('');
+
+      return `
+        <article class="vocab-card" data-card-id="${id}">
+          <div class="card-top">
+            <div class="term-head">
+              <h2 class="term-title">${escapeHtml(item.term)}</h2>
+              <button class="speak-btn" type="button" data-action="speak" data-term="${escapeHtml(item.term)}" aria-label="朗读 ${escapeHtml(item.term)}" title="朗读发音">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+              </button>
+              ${item.phonetic ? `<span class="phonetic">${escapeHtml(item.phonetic)}</span>` : ''}
+              ${item.pos ? `<span class="pos-tag">${escapeHtml(item.pos)}</span>` : ''}
+            </div>
+            <div class="card-actions">
+              <button class="icon-btn" type="button" data-action="edit" data-id="${id}">编辑</button>
+              <button class="icon-btn del" type="button" data-action="delete" data-id="${id}">删除</button>
+            </div>
+          </div>
+          ${zhHtml}
+          ${enHtml}
+          ${exampleHtml}
+          <div class="card-foot">
+            <div class="status-switch">${statusButtons}</div>
+            <span class="card-date">${formatDate(item.updated_at || item.created_at)}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    /* Search Autocomplete */
+    function renderSuggestions(rawQuery) {
+      const listEl = $('#suggest-list');
+      const q = rawQuery.trim().toLowerCase();
+      state.activeSuggestIdx = -1;
+
+      if (!q) {
+        state.suggestItems = [];
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const ranked = state.items
+        .map((item) => {
+          const term = String(item.term || '').toLowerCase();
+          const zh = String(item.meaning_zh || '').toLowerCase();
+          const en = String(item.meaning_en || '').toLowerCase();
+          let score = 0;
+          if (term === q) score = 4;
+          else if (term.startsWith(q)) score = 3;
+          else if (term.includes(q)) score = 2;
+          else if (zh.includes(q) || en.includes(q)) score = 1;
+          return { item, score };
+        })
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 8)
+        .map((x) => x.item);
+
+      state.suggestItems = ranked;
+
+      if (!ranked.length) {
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      listEl.innerHTML = ranked
+        .map(
+          (item, idx) => `
+            <button class="suggest-item" type="button" role="option" data-suggest-idx="${idx}" data-id="${escapeHtml(item.id)}">
+              <span class="suggest-term">${escapeHtml(item.term)}</span>
+              <span class="suggest-zh">${escapeHtml(item.meaning_zh || item.meaning_en || '')}</span>
+            </button>
+          `
+        )
+        .join('');
+      listEl.classList.remove('hidden');
+    }
+
+    function hideSuggestions() {
+      $('#suggest-list').classList.add('hidden');
+      state.activeSuggestIdx = -1;
+    }
+
+    function jumpToCard(id) {
+      const target = state.items.find((item) => String(item.id) === String(id));
+      hideSuggestions();
+      if (!target) return;
+
+      const targetStatus = target.status || 'new';
+      if (state.filter !== 'all' && state.filter !== targetStatus) {
+        setActiveFilter('all');
+      }
+
+      state.searchQuery = '';
+      $('#search-input').value = '';
+      $('#search-clear').classList.add('hidden');
+      renderList();
+
+      const card = document.querySelector(`[data-card-id="${CSS.escape(String(id))}"]`);
+      if (!card) return;
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.remove('is-highlighted');
+      void card.offsetWidth;
+      card.classList.add('is-highlighted');
+    }
+
+    function setActiveFilter(filter) {
+      state.filter = filter;
+      document.querySelectorAll('#status-filters .filter-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+    }
+
+    /* Speech */
+    function speakTerm(term, btnEl) {
+      if (!('speechSynthesis' in window)) {
+        showToast('当前浏览器不支持语音朗读', true);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.speak-btn.speaking').forEach((b) => b.classList.remove('speaking'));
+
+      const utter = new SpeechSynthesisUtterance(term);
+      utter.lang = 'en-US';
+      utter.rate = 0.94;
+      const voices = window.speechSynthesis.getVoices();
+      const preferred =
+        voices.find((v) => v.lang === 'en-US') ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+      if (preferred) utter.voice = preferred;
+
+      utter.onstart = () => btnEl.classList.add('speaking');
+      utter.onend = () => btnEl.classList.remove('speaking');
+      utter.onerror = () => btnEl.classList.remove('speaking');
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* Export */
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportVocab(format) {
+      if (!state.items.length) {
+        showToast('暂无可导出的生词');
+        return;
+      }
+      const dateStr = formatDate(new Date().toISOString());
+
+      if (format === 'json') {
+        const clean = state.items.map(({ term, phonetic, pos, meaning_zh, meaning_en, example, source, status, updated_at }) => ({
+          term,
+          phonetic: phonetic || '',
+          pos: pos || '',
+          meaning_zh: meaning_zh || '',
+          meaning_en: meaning_en || '',
+          example: example || '',
+          source: source || '',
+          status: status || 'new',
+          updated_at: updated_at || ''
+        }));
+        downloadFile(
+          `lexcloud-${dateStr}.json`,
+          JSON.stringify(clean, null, 2),
+          'application/json;charset=utf-8'
+        );
+        showToast(`已导出 ${clean.length} 条生词 (JSON)`);
+        return;
+      }
+
+      const lines = state.items.map((item) => {
+        const head = [
+          item.term,
+          item.phonetic || '',
+          item.pos ? `[${item.pos}]` : '',
+          `(${STATUS_LABELS[item.status] || STATUS_LABELS.new})`
+        ]
+          .filter(Boolean)
+          .join('  ');
+        const body = [head];
+        if (item.meaning_zh) body.push(`中：${item.meaning_zh}`);
+        if (item.meaning_en) body.push(`英：${item.meaning_en}`);
+        if (item.example || item.source) {
+          body.push(`例：${item.example || ''}${item.source ? ` (${item.source})` : ''}`.trim());
+        }
+        return body.join('\n');
+      });
+
+      downloadFile(
+        `lexcloud-${dateStr}.txt`,
+        lines.join('\n\n'),
+        'text/plain;charset=utf-8'
+      );
+      showToast(`已导出 ${state.items.length} 条生词 (TXT)`);
+    }
+
+    /* Add Modal */
+    function toggleManualFields(show) {
+      state.manualMode = show;
+      $('#manual-fields').classList.toggle('hidden', !show);
+      $('#toggle-manual-btn').textContent = show ? '收起手动释义栏' : '展开手动填写音标与释义';
+      $('#add-submit').textContent = show ? '保存生词' : '查询并保存';
+    }
+
+    function openAddModal() {
+      $('#add-form').reset();
+      showAddNotice('');
+      $('#paste-hint').textContent = '自动清洗多余空格、标点与序号；提交后自动查询音标与中英释义。';
+      toggleManualFields(false);
+      $('#add-modal').classList.remove('hidden');
+      setTimeout(() => $('#add-term').focus(), 40);
+    }
+
+    function closeAddModal() {
+      $('#add-modal').classList.add('hidden');
+    }
+
+    async function pasteFromClipboard() {
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        showToast('当前环境不支持读取剪贴板，请直接粘贴', true);
+        $('#add-term').focus();
+        return;
+      }
+      try {
+        const raw = await navigator.clipboard.readText();
+        const cleaned = cleanTerm(raw);
+        if (!cleaned) {
+          showToast('剪贴板中没有有效词条');
+          return;
+        }
+        $('#add-term').value = cleaned;
+        $('#paste-hint').textContent =
+          cleaned !== raw.trim()
+            ? `已从剪贴板清洗为「${cleaned}」`
+            : `已填入「${cleaned}」`;
+        $('#add-term').focus();
+      } catch {
+        showToast('未获得剪贴板权限，请手动粘贴', true);
+        $('#add-term').focus();
+      }
+    }
+
+    async function handleAddSubmit(e) {
+      e.preventDefault();
+      const term = cleanTerm($('#add-term').value);
+      if (!term) {
+        showAddNotice('请输入有效的英文词条。', 'err');
+        return;
+      }
+      $('#add-term').value = term;
+
+      const btn = $('#add-submit');
+      btn.disabled = true;
+      showAddNotice('');
+
+      const userExample = $('#add-example').value.trim();
+      const userSource = $('#add-source').value.trim();
+      let phonetic = $('#add-phonetic').value.trim();
+      let pos = $('#add-pos').value.trim();
+      let meaningZh = $('#add-zh').value.trim();
+      let meaningEn = $('#add-en').value.trim();
+      let example = userExample;
+
+      try {
+        const hasManualMeaning = Boolean(meaningZh || meaningEn);
+
+        if (!hasManualMeaning) {
+          btn.textContent = '正在查询释义…';
+          const meta = await lookupWordMetadata(term);
+          phonetic = phonetic || meta.phonetic;
+          pos = pos || meta.pos;
+          meaningZh = meaningZh || meta.meaning_zh;
+          meaningEn = meaningEn || meta.meaning_en;
+          example = example || meta.example;
+
+          if (!meaningZh && !meaningEn) {
+            $('#add-phonetic').value = phonetic;
+            $('#add-pos').value = pos;
+            $('#add-example').value = example;
+            toggleManualFields(true);
+            showAddNotice('未自动查到该词条的释义，请手动补充中文或英文释义后直接保存。', 'warn');
+            $('#add-zh').focus();
+            return;
+          }
+        }
+
+        btn.textContent = '正在保存…';
+        setSyncStatus('syncing', '同步中…');
+        const result = await upsertVocabItem({
+          term,
+          phonetic,
+          pos,
+          meaning_zh: meaningZh,
+          meaning_en: meaningEn,
+          example,
+          source: userSource
+        });
+
+        await loadVocab();
+        closeAddModal();
+        showToast(
+          result.updated
+            ? `词条「${term}」已存在，已更新释义`
+            : `已添加「${term}」`
+        );
+      } catch (err) {
+        setSyncStatus('error', '同步异常');
+        showAddNotice(`保存失败：${err.message || '请检查网络或表结构'}`, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = state.manualMode ? '保存生词' : '查询并保存';
+      }
+    }
+
+    /* Edit & Delete Modals */
+    function openEditModal(id) {
+      const item = state.items.find((x) => String(x.id) === String(id));
+      if (!item) return;
+      $('#edit-id').value = item.id;
+      $('#edit-term').value = item.term || '';
+      $('#edit-phonetic').value = item.phonetic || '';
+      $('#edit-pos').value = item.pos || '';
+      $('#edit-zh').value = item.meaning_zh || '';
+      $('#edit-en').value = item.meaning_en || '';
+      $('#edit-example').value = item.example || '';
+      $('#edit-source').value = item.source || '';
+      $('#edit-status').value = STATUS_LABELS[item.status] ? item.status : 'new';
+      $('#edit-modal').classList.remove('hidden');
+      setTimeout(() => $('#edit-term').focus(), 40);
+    }
+
+    function closeEditModal() {
+      $('#edit-modal').classList.add('hidden');
+    }
+
+    async function handleEditSubmit(e) {
+      e.preventDefault();
+      const id = $('#edit-id').value;
+      const term = cleanTerm($('#edit-term').value);
+      if (!term) {
+        showToast('词条不能为空', true);
+        return;
+      }
+      const btn = $('#edit-submit');
+      btn.disabled = true;
+      try {
+        await updateVocabItem(id, {
+          term,
+          phonetic: $('#edit-phonetic').value.trim(),
+          pos: $('#edit-pos').value.trim(),
+          meaning_zh: $('#edit-zh').value.trim(),
+          meaning_en: $('#edit-en').value.trim(),
+          example: $('#edit-example').value.trim(),
+          source: $('#edit-source').value.trim(),
+          status: $('#edit-status').value
+        });
+        closeEditModal();
+        showToast(`已更新「${term}」`);
+      } catch (err) {
+        showToast(err.message || '更新失败', true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function openDeleteModal(id) {
+      const item = state.items.find((x) => String(x.id) === String(id));
+      if (!item) return;
+      state.pendingDeleteId = item.id;
+      $('#delete-term-label').textContent = item.term;
+      $('#delete-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      state.pendingDeleteId = null;
+      $('#delete-modal').classList.add('hidden');
+    }
+
+    async function confirmDelete() {
+      if (!state.pendingDeleteId) return;
+      const id = state.pendingDeleteId;
+      const btn = $('#confirm-delete-btn');
+      btn.disabled = true;
+      try {
+        await deleteVocabItem(id);
+        closeDeleteModal();
+        showToast('已删除词条');
+      } catch (err) {
+        showToast(`删除失败：${err.message || '请重试'}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* Events */
+    function bindEvents() {
+      $('#auth-form').addEventListener('submit', handleAuthSubmit);
+      $('#auth-mode-toggle').addEventListener('click', toggleAuthMode);
+      $('#logout-btn').addEventListener('click', handleLogout);
+      $('#sync-btn').addEventListener('click', loadVocab);
+
+      const searchInput = $('#search-input');
+      searchInput.addEventListener('input', () => {
+        state.searchQuery = searchInput.value;
+        $('#search-clear').classList.toggle('hidden', !state.searchQuery);
+        renderSuggestions(state.searchQuery);
+        renderList();
+      });
+
+      searchInput.addEventListener('focus', () => {
+        if (searchInput.value.trim()) renderSuggestions(searchInput.value);
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (!state.suggestItems.length) return;
+        const buttons = document.querySelectorAll('#suggest-list .suggest-item');
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          state.activeSuggestIdx = (state.activeSuggestIdx + 1) % buttons.length;
+          buttons.forEach((b, i) => b.classList.toggle('active', i === state.activeSuggestIdx));
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          state.activeSuggestIdx = (state.activeSuggestIdx - 1 + buttons.length) % buttons.length;
+          buttons.forEach((b, i) => b.classList.toggle('active', i === state.activeSuggestIdx));
+        } else if (e.key === 'Enter' && state.activeSuggestIdx >= 0) {
+          e.preventDefault();
+          const chosen = state.suggestItems[state.activeSuggestIdx];
+          if (chosen) jumpToCard(chosen.id);
+        } else if (e.key === 'Escape') {
+          hideSuggestions();
+        }
+      });
+
+      $('#search-clear').addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        $('#search-clear').classList.add('hidden');
+        hideSuggestions();
+        renderList();
+        searchInput.focus();
+      });
+
+      $('#suggest-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('.suggest-item');
+        if (btn) jumpToCard(btn.dataset.id);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#search-wrap')) hideSuggestions();
+      });
+
+      $('#status-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        setActiveFilter(btn.dataset.filter);
+        renderList();
+      });
+
+      $('#toggle-zh-btn').addEventListener('click', () => {
+        state.hideChinese = !state.hideChinese;
+        state.peekedIds.clear();
+        const btn = $('#toggle-zh-btn');
+        btn.classList.toggle('active', state.hideChinese);
+        btn.textContent = state.hideChinese ? '显示中文' : '隐藏中文';
+        renderList();
+      });
+
+      $('#export-txt-btn').addEventListener('click', () => exportVocab('txt'));
+      $('#export-json-btn').addEventListener('click', () => exportVocab('json'));
+
+      $('#vocab-list').addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const { action, id, status, term } = target.dataset;
+        if (action === 'speak') speakTerm(term, target);
+        else if (action === 'status') updateVocabStatus(id, status);
+        else if (action === 'edit') openEditModal(id);
+        else if (action === 'delete') openDeleteModal(id);
+        else if (action === 'peek') {
+          state.peekedIds.add(String(id));
+          renderList();
+        }
+      });
+
+      $('#open-add-btn').addEventListener('click', openAddModal);
+      $('#close-add-btn').addEventListener('click', closeAddModal);
+      $('#cancel-add-btn').addEventListener('click', closeAddModal);
+      $('#paste-btn').addEventListener('click', pasteFromClipboard);
+      $('#toggle-manual-btn').addEventListener('click', () => toggleManualFields(!state.manualMode));
+      $('#add-form').addEventListener('submit', handleAddSubmit);
+
+      $('#add-term').addEventListener('paste', (e) => {
+        const pasted = e.clipboardData?.getData('text');
+        if (!pasted) return;
+        const cleaned = cleanTerm(pasted);
+        if (cleaned) {
+          e.preventDefault();
+          $('#add-term').value = cleaned;
+          $('#paste-hint').textContent =
+            cleaned !== pasted.trim()
+              ? `已自动清洗为「${cleaned}」`
+              : '自动清洗多余空格、标点与序号；提交后自动查询音标与中英释义。';
+        }
+      });
+
+      $('#close-edit-btn').addEventListener('click', closeEditModal);
+      $('#cancel-edit-btn').addEventListener('click', closeEditModal);
+      $('#edit-form').addEventListener('submit', handleEditSubmit);
+
+      $('#close-delete-btn').addEventListener('click', closeDeleteModal);
+      $('#cancel-delete-btn').addEventListener('click', closeDeleteModal);
+      $('#confirm-delete-btn').addEventListener('click', confirmDelete);
+
+      ['#add-modal', '#edit-modal', '#delete-modal'].forEach((sel) => {
+        $(sel).addEventListener('click', (e) => {
+          if (e.target !== $(sel)) return;
+          if (sel === '#add-modal') closeAddModal();
+          else if (sel === '#edit-modal') closeEditModal();
+          else closeDeleteModal();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        closeAddModal();
+        closeEditModal();
+        closeDeleteModal();
+      });
+
+      window.addEventListener('online', () => {
+        if (state.user) loadVocab();
+      });
+      window.addEventListener('offline', () => {
+        if (state.user) setSyncStatus('offline', '离线');
+      });
+    }
+
+    async function init() {
+      registerServiceWorker();
+      bindEvents();
+
+      state.sb = initSupabase();
+      if (!state.sb) {
+        $('#config-warning').classList.remove('hidden');
+        return;
+      }
+
+      state.sb.auth.onAuthStateChange((_event, session) => {
+        applyAuthState(session);
+      });
+
+      const { data } = await state.sb.auth.getSession();
+      applyAuthState(data?.session || null);
+    }
+
+    init();
+  </script>
+</body>
+</html>
