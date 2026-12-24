@@ -1638,9 +1638,11 @@
 
       const makeRequest = async (useJsonMode) => {
         const generationConfig = {
-          temperature: 0.2,
-          maxOutputTokens: options.maxOutputTokens || 2048
+          temperature: 0.2
         };
+        if (options.maxOutputTokens) {
+          generationConfig.maxOutputTokens = options.maxOutputTokens;
+        }
         if (useJsonMode) {
           generationConfig.responseMimeType = 'application/json';
         }
@@ -1735,7 +1737,11 @@
         .trim();
 
       if (!rawText) {
-        throw new Error('AI 返回内容为空，请重试');
+        const reason =
+          data?.candidates?.[0]?.finishReason ||
+          data?.promptFeedback?.blockReason ||
+          'EMPTY';
+        throw new Error(`AI 返回内容为空（${reason}），请重试或更换模型`);
       }
 
       return {
@@ -1929,8 +1935,7 @@ ${JSON.stringify(terms)}
     async function lookupWordWithAi(term, userExample = '', forceKeepSpelling = false) {
       const prompt = buildSingleLookupPrompt(term, userExample, forceKeepSpelling);
       const { parsed } = await callAiJson(prompt, state.aiConfig, {
-        maxOutputTokens: 2048,
-        timeoutMs: 28000
+        timeoutMs: 30000
       });
       return normalizeAiEntry(parsed, term, userExample);
     }
@@ -1938,8 +1943,7 @@ ${JSON.stringify(terms)}
     async function lookupBatchWithAi(terms) {
       const prompt = buildBatchLookupPrompt(terms);
       const { parsed } = await callAiJson(prompt, state.aiConfig, {
-        maxOutputTokens: 4096,
-        timeoutMs: 45000
+        timeoutMs: 50000
       });
       const list = Array.isArray(parsed?.items)
         ? parsed.items
@@ -1965,8 +1969,7 @@ ${JSON.stringify(terms)}
     async function translateExampleOnly(exampleText) {
       const prompt = `请将下面这句英文例句翻译成自然、地道的简体中文，仅输出 JSON：{"example_zh":"译文"}\n\n英文例句：${exampleText}`;
       const { parsed } = await callAiJson(prompt, state.aiConfig, {
-        maxOutputTokens: 512,
-        timeoutMs: 18000
+        timeoutMs: 20000
       });
       return String(parsed?.example_zh || '').trim();
     }
@@ -2813,7 +2816,7 @@ ${JSON.stringify(terms)}
         const { endpoint } = await callAiJson(
           '只返回 JSON：{"ok":true}',
           cfg,
-          { maxOutputTokens: 128, timeoutMs: 15000 }
+          { timeoutMs: 20000 }
         );
         const ms = Math.round(performance.now() - start);
         showAiNotice(
