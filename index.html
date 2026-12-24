@@ -241,6 +241,14 @@
       border: 1px solid #c9e1d1;
     }
 
+    .notice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     /* App Layout */
     .app-wrap {
       max-width: 820px;
@@ -280,7 +288,7 @@
     .account-email {
       font-size: 0.82rem;
       color: var(--text-muted);
-      max-width: 185px;
+      max-width: 175px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -298,6 +306,12 @@
       color: var(--text-muted);
     }
 
+    .sync-pill:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
     .sync-dot {
       width: 7px;
       height: 7px;
@@ -306,7 +320,7 @@
       flex-shrink: 0;
     }
 
-    .sync-dot.syncing { background: #c58a2b; }
+    .sync-dot.syncing, .sync-dot.warn { background: #c58a2b; }
     .sync-dot.offline { background: #9b9288; }
     .sync-dot.error { background: var(--danger); }
 
@@ -524,7 +538,7 @@
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 6px 10px;
+      gap: 6px 8px;
       min-width: 0;
       flex: 1;
     }
@@ -570,7 +584,7 @@
     }
 
     .phonetic {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       overflow-wrap: anywhere;
     }
@@ -579,7 +593,7 @@
       display: inline-block;
       font-family: var(--serif);
       font-style: italic;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       padding: 1px 7px;
       border-radius: 999px;
       background: var(--surface-soft);
@@ -615,18 +629,43 @@
       color: var(--danger);
     }
 
-    .meaning-zh {
-      font-size: 0.97rem;
-      font-weight: 500;
+    .meaning-zh-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 6px 0 8px;
+    }
+
+    .meaning-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .meaning-pos {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      min-width: 2.3em;
+    }
+
+    .meaning-text {
       color: var(--text);
-      margin: 4px 0 6px;
+      font-weight: 500;
+      min-width: 0;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
 
     .meaning-zh.masked {
       display: inline-block;
-      padding: 2px 10px;
+      margin: 5px 0 6px;
+      padding: 3px 10px;
       border-radius: 6px;
       background: var(--surface-soft);
       border: 1px dashed var(--border-strong);
@@ -642,24 +681,14 @@
       color: var(--accent);
     }
 
-    .meaning-en {
-      font-family: var(--serif);
-      font-size: 0.96rem;
-      color: var(--text-muted);
-      margin: 0 0 8px;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
     .example-box {
       margin: 8px 0 10px;
       padding: 6px 0 6px 11px;
       border-left: 2px solid var(--border-strong);
       font-family: var(--serif);
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -670,6 +699,29 @@
       font-family: var(--sans);
       font-size: 0.78rem;
       color: var(--text-subtle);
+    }
+
+    .example-zh {
+      margin-top: 3px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .example-zh-masked {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      cursor: pointer;
+      user-select: none;
+      text-decoration: underline dashed;
+      text-underline-offset: 2px;
+    }
+
+    .example-zh-masked:hover {
+      color: var(--accent);
     }
 
     .card-foot {
@@ -753,7 +805,7 @@
 
     .modal {
       width: 100%;
-      max-width: 470px;
+      max-width: 490px;
       max-height: 90dvh;
       overflow-y: auto;
       background: var(--surface);
@@ -784,7 +836,8 @@
       align-items: stretch;
     }
 
-    .input-row .input { flex: 1; }
+    .input-row .input,
+    .input-row .select { flex: 1; }
 
     .grid-2 {
       display: grid;
@@ -796,6 +849,17 @@
       font-size: 0.78rem;
       color: var(--text-subtle);
       margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .key-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .manual-toggle-row {
@@ -806,9 +870,9 @@
       display: flex;
       justify-content: flex-end;
       gap: 8px;
+      flex-wrap: wrap;
       margin-top: 16px;
     }
-
 
     .mode-tabs {
       display: inline-flex;
@@ -819,6 +883,7 @@
       gap: 2px;
       margin-bottom: 12px;
     }
+
     .mode-tab {
       border: none;
       background: transparent;
@@ -828,24 +893,21 @@
       font-size: 0.84rem;
       font-weight: 500;
     }
+
     .mode-tab.active {
       background: var(--surface);
       color: var(--accent);
       font-weight: 600;
-      box-shadow: 0 1px 2px rgba(43,35,29,0.08);
+      box-shadow: 0 1px 2px rgba(43, 35, 29, 0.08);
     }
-    .example-zh {
-      margin-top: 3px;
-      font-family: var(--sans);
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
+
     .spell-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 8px;
     }
+
     .spell-chip {
       border: 1px solid var(--border-strong);
       background: var(--surface);
@@ -855,9 +917,11 @@
       font-size: 0.82rem;
       font-family: var(--serif);
     }
+
     .spell-chip:hover {
       background: var(--accent-soft);
     }
+
     .batch-preview {
       margin-top: 8px;
       padding: 8px 10px;
@@ -870,6 +934,7 @@
       overflow-y: auto;
       line-height: 1.5;
     }
+
     .batch-progress {
       margin-top: 8px;
       font-size: 0.82rem;
@@ -908,12 +973,13 @@
       .app-wrap { padding: 12px 12px 44px; }
       .vocab-card { padding: 14px 14px 12px; }
       .term-title { font-size: 1.32rem; }
-      .account-email { max-width: 130px; }
+      .account-email { max-width: 110px; }
       .grid-2 { grid-template-columns: 1fr; }
       .toolbar-controls { gap: 8px; }
       .filter-group { width: 100%; justify-content: space-between; }
       .filter-btn { flex: 1; text-align: center; padding: 6px 4px; }
       .utility-group { width: 100%; justify-content: flex-end; }
+      .input, .textarea, .select, .search-input { font-size: 16px; }
     }
   </style>
 </head>
@@ -923,7 +989,7 @@
   <section id="auth-view" class="auth-shell">
     <div class="auth-card">
       <h1 class="auth-brand">LexCloud</h1>
-      <p class="auth-sub">云端英文生词本</p>
+      <p class="auth-sub">云端英文生词本 · AI 词典驱动</p>
       <div id="config-warning" class="notice notice-warn hidden">
         请先在 <code>index.html</code> 顶部填入你的 <code>SUPABASE_URL</code> 与 <code>SUPABASE_ANON_KEY</code>。
       </div>
@@ -951,6 +1017,10 @@
       <h1 class="brand">LexCloud</h1>
       <div class="account-bar">
         <span id="user-email" class="account-email"></span>
+        <button id="ai-settings-btn" class="sync-pill" type="button" title="配置 AI 模型与 API Key">
+          <span id="ai-dot" class="sync-dot"></span>
+          <span id="ai-btn-label">AI 设置</span>
+        </button>
         <button id="sync-btn" class="sync-pill" type="button" title="点击重新同步">
           <span id="sync-dot" class="sync-dot"></span>
           <span id="sync-text">已同步</span>
@@ -1002,21 +1072,27 @@
         <button id="tab-single" class="mode-tab active" type="button" role="tab">单条录入</button>
         <button id="tab-batch" class="mode-tab" type="button" role="tab">批量格式化导入</button>
       </div>
+      <div id="add-ai-missing" class="notice notice-warn hidden">
+        <div class="notice-row">
+          <span>尚未在本设备配置 AI API Key，无法自动生成释义与例句。</span>
+          <button id="open-ai-from-add" class="link-btn" type="button">立即配置</button>
+        </div>
+      </div>
       <div id="add-notice" class="notice hidden"></div>
       <div id="spell-suggestions" class="hidden" style="margin-bottom:12px;"></div>
       <form id="add-form">
         <div class="field">
           <label for="add-term">英文词条</label>
           <div class="input-row">
-            <input id="add-term" class="input" type="text" required placeholder="输入单词或短语，如 ephemeral">
+            <input id="add-term" class="input" type="text" required placeholder="输入单词或短语，如 conduct / take off">
             <button id="paste-btn" class="btn" type="button">从剪贴板粘贴</button>
           </div>
-          <div id="paste-hint" class="hint-text">自动清洗多余空格、标点与序号；提交后自动查询音标与中英释义。</div>
+          <div id="paste-hint" class="hint-text">自动清洗多余空格、标点与序号；提交后由 AI 生成音标、全词性释义、例句及翻译。</div>
         </div>
 
         <div class="field">
           <label for="add-example">例句（可选）</label>
-          <textarea id="add-example" class="textarea" placeholder="留空时将尝试自动填入词典例句"></textarea>
+          <textarea id="add-example" class="textarea" placeholder="留空时由 AI 生成地道例句；若填写自己的例句，AI 将保留原句并自动翻译"></textarea>
         </div>
 
         <div class="field">
@@ -1032,35 +1108,39 @@
           <div class="grid-2">
             <div class="field">
               <label for="add-phonetic">音标</label>
-              <input id="add-phonetic" class="input" type="text" placeholder="/ɪˈfem.ər.əl/">
+              <input id="add-phonetic" class="input" type="text" placeholder="美 /ɪˈfem.ər.əl/">
             </div>
             <div class="field">
               <label for="add-pos">词性</label>
-              <input id="add-pos" class="input" type="text" placeholder="adj. / noun / verb">
+              <input id="add-pos" class="input" type="text" placeholder="n. / v. / adj.">
             </div>
           </div>
           <div class="field">
-            <label for="add-zh">中文释义</label>
-            <input id="add-zh" class="input" type="text" placeholder="简明中文含义">
+            <label for="add-zh">中文释义（支持按词性换行）</label>
+            <textarea id="add-zh" class="textarea" placeholder="n. 行为，举止&#10;v. 组织，实施；指挥"></textarea>
           </div>
           <div class="field">
             <label for="add-en">英文释义</label>
             <textarea id="add-en" class="textarea" placeholder="Concise English definition"></textarea>
+          </div>
+          <div class="field">
+            <label for="add-example-zh">例句中文翻译</label>
+            <textarea id="add-example-zh" class="textarea" placeholder="例句的自然中文翻译"></textarea>
           </div>
         </div>
 
         <div class="modal-foot">
           <button id="force-save-btn" class="btn hidden" type="button">仍要保存此拼写</button>
           <button id="cancel-add-btn" class="btn" type="button">取消</button>
-          <button id="add-submit" class="btn btn-primary" type="submit">查询并保存</button>
+          <button id="add-submit" class="btn btn-primary" type="submit">AI 生成并保存</button>
         </div>
       </form>
 
       <form id="batch-form" class="hidden">
         <div class="field">
           <label for="batch-raw">粘贴多个单词或短语（支持换行、逗号、分号、编号）</label>
-          <textarea id="batch-raw" class="textarea" style="min-height:110px;" required placeholder="例如：&#10;1. ephemeral, 2. serendipity;&#10;- take a fish&#10;salao"></textarea>
-          <div class="hint-text">自动拆分、去编号去标点、去重，并逐条查询音标、中英释义与例句翻译。</div>
+          <textarea id="batch-raw" class="textarea" style="min-height:110px;" required placeholder="例如：&#10;1. ephemeral, 2. conduct;&#10;- take off&#10;salao"></textarea>
+          <div class="hint-text">自动拆分、去编号去标点、去重，并由 AI 批量生成音标、全部词性、中文释义、例句与例句翻译。</div>
         </div>
         <div class="field">
           <label for="batch-source">统一出处（可选）</label>
@@ -1071,7 +1151,7 @@
         <div class="modal-foot">
           <button id="batch-format-btn" class="btn" type="button">预览格式化</button>
           <button id="cancel-batch-btn" class="btn" type="button">取消</button>
-          <button id="batch-submit" class="btn btn-primary" type="submit">批量查词并入库</button>
+          <button id="batch-submit" class="btn btn-primary" type="submit">AI 批量生成并入库</button>
         </div>
       </form>
     </div>
@@ -1088,7 +1168,11 @@
         <input id="edit-id" type="hidden">
         <div class="field">
           <label for="edit-term">英文词条</label>
-          <input id="edit-term" class="input" type="text" required>
+          <div class="input-row">
+            <input id="edit-term" class="input" type="text" required>
+            <button id="edit-ai-btn" class="btn" type="button" title="用 AI 重新生成音标、全词性释义和例句翻译">AI 重新生成</button>
+          </div>
+          <div class="hint-text">点击「AI 重新生成」可一键补全全词性释义与音标；清空例句将由 AI 新生成，保留例句则自动翻译。</div>
         </div>
         <div class="grid-2">
           <div class="field">
@@ -1101,8 +1185,8 @@
           </div>
         </div>
         <div class="field">
-          <label for="edit-zh">中文释义</label>
-          <input id="edit-zh" class="input" type="text">
+          <label for="edit-zh">中文释义（每行一个词性，如 n. 释义）</label>
+          <textarea id="edit-zh" class="textarea" style="min-height:82px;"></textarea>
         </div>
         <div class="field">
           <label for="edit-en">英文释义</label>
@@ -1111,6 +1195,10 @@
         <div class="field">
           <label for="edit-example">例句</label>
           <textarea id="edit-example" class="textarea"></textarea>
+        </div>
+        <div class="field">
+          <label for="edit-example-zh">例句中文翻译</label>
+          <textarea id="edit-example-zh" class="textarea"></textarea>
         </div>
         <div class="grid-2">
           <div class="field">
@@ -1129,6 +1217,62 @@
         <div class="modal-foot">
           <button id="cancel-edit-btn" class="btn" type="button">取消</button>
           <button id="edit-submit" class="btn btn-primary" type="submit">保存修改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AI Settings Modal -->
+  <div id="ai-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="ai-modal-title" class="modal-title">AI 词典设置</h2>
+        <button id="close-ai-btn" class="btn btn-ghost" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="ai-notice" class="notice hidden"></div>
+      <form id="ai-form">
+        <div class="field">
+          <label for="ai-api-key">API Key（仅保存在当前设备浏览器，不写入源码）</label>
+          <div class="input-row">
+            <input id="ai-api-key" class="input" type="password" autocomplete="off" placeholder="粘贴 AIza... 或 AQ.... 开头的 Key">
+            <button id="toggle-key-vis-btn" class="btn" type="button">显示</button>
+          </div>
+          <div id="ai-key-badge" class="key-badge hidden"></div>
+          <div class="hint-text">安全设计：源码不含密钥，可安心托管到 GitHub Pages；电脑和手机首次使用时各填一次即可自动记住。</div>
+        </div>
+
+        <div class="field">
+          <label for="ai-model-select">模型选择（支持拉取账号下免费模型或自定义）</label>
+          <div class="input-row">
+            <select id="ai-model-select" class="select"></select>
+            <button id="ai-refresh-models-btn" class="btn" type="button" title="拉取账号下可用免费文本模型">拉取模型</button>
+          </div>
+        </div>
+
+        <div id="ai-custom-model-field" class="field hidden">
+          <label for="ai-custom-model">自定义模型 ID</label>
+          <input id="ai-custom-model" class="input" type="text" placeholder="填入实测可用的模型 ID（如你阅读器里跑通的模型代号）">
+        </div>
+
+        <div class="field">
+          <label for="ai-provider">接口类型</label>
+          <select id="ai-provider" class="select">
+            <option value="auto">自动识别（推荐：AQ. 先试 Vertex，失败自动切 AI Studio）</option>
+            <option value="vertex">Vertex AI（AQ.）</option>
+            <option value="aistudio">Google AI Studio（AIza）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ai-base-url">自定义反代地址（可选）</label>
+          <input id="ai-base-url" class="input" type="url" placeholder="留空直连官方接口；如需反代可填 https://your-proxy.example.com">
+          <div class="hint-text">若 AQ. 密钥直连遇 CORS 跨域拦截，可换用 AI Studio 的 AIza 密钥或填写反代地址。</div>
+        </div>
+
+        <div class="modal-foot">
+          <button id="ai-test-btn" class="btn" type="button">测试连接</button>
+          <button id="cancel-ai-btn" class="btn" type="button">取消</button>
+          <button id="ai-save-btn" class="btn btn-primary" type="submit">保存设置</button>
         </div>
       </form>
     </div>
@@ -1158,11 +1302,111 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_sBMPAek-WMUuvnXdCfSQhg_ka2HzX3k';
     const TABLE_NAME = 'vocab_items';
 
+    // 安全实践：不将 API Key 硬编码进可公开访问的前端文件；首次打开在右上角「AI 设置」填入即可保存在本机 localStorage
+    const DEFAULT_AI_CONFIG = {
+      apiKey: '',
+      model: 'gemini-2.5-flash-lite',
+      provider: 'auto',
+      customBaseUrl: '',
+      fetchedModels: []
+    };
+
+    const BUILTIN_FREE_MODELS = [
+      { id: 'gemini-2.5-flash-lite', label: 'gemini-2.5-flash-lite（轻量快速）' },
+      { id: 'gemini-2.5-flash', label: 'gemini-2.5-flash（均衡）' },
+      { id: 'gemini-2.0-flash-lite', label: 'gemini-2.0-flash-lite（轻量备用）' },
+      { id: 'gemini-2.0-flash', label: 'gemini-2.0-flash（经典备用）' },
+      { id: 'gemma-3-27b-it', label: 'gemma-3-27b-it（开源免费）' }
+    ];
+
     const OFFLINE_CACHE_KEY = 'lexcloud_cache_v1';
+    const AI_CONFIG_KEY = 'lexcloud_ai_config_v1';
+    const LOCAL_EXAMPLE_ZH_KEY = 'lexcloud_example_zh_fallback_v1';
+
+    const STATUS_LABELS = {
+      new: '未掌握',
+      fuzzy: '模糊',
+      mastered: '已掌握'
+    };
+
+    const POS_LINE_RE =
+      /^(n\.|v\.|vt\.|vi\.|adj\.|adv\.|prep\.|conj\.|pron\.|interj\.|art\.|num\.|aux\.|modal\.?|phr\.|idiom\.?|abbr\.|det\.|pl\.|noun|verb|adjective|adverb)\s+(.+)$/i;
+
+    function isLikelyFreeModelId(modelId) {
+      const low = String(modelId || '').toLowerCase();
+      if (!low) return false;
+      const blocked = [
+        'pro', 'ultra', 'imagen', 'veo', 'embedding', 'aqa',
+        'tts', 'audio', 'image', 'robotics', 'computer', 'live',
+        'deep-research', 'lyria', 'omni', 'banana'
+      ];
+      if (blocked.some((kw) => low.includes(kw))) return false;
+      return low.includes('flash') || low.includes('gemma') || low.includes('helium');
+    }
+
+    function loadAiConfig() {
+      try {
+        const raw = localStorage.getItem(AI_CONFIG_KEY);
+        if (!raw) return { ...DEFAULT_AI_CONFIG };
+        const parsed = JSON.parse(raw);
+        return {
+          apiKey: typeof parsed.apiKey === 'string' ? parsed.apiKey.trim() : '',
+          model:
+            typeof parsed.model === 'string' && parsed.model.trim()
+              ? parsed.model.trim()
+              : DEFAULT_AI_CONFIG.model,
+          provider: ['auto', 'aistudio', 'vertex'].includes(parsed.provider)
+            ? parsed.provider
+            : 'auto',
+          customBaseUrl:
+            typeof parsed.customBaseUrl === 'string'
+              ? parsed.customBaseUrl.trim()
+              : '',
+          fetchedModels: Array.isArray(parsed.fetchedModels)
+            ? parsed.fetchedModels
+            : []
+        };
+      } catch {
+        return { ...DEFAULT_AI_CONFIG };
+      }
+    }
+
+    function saveAiConfig(cfg) {
+      try {
+        localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(cfg));
+      } catch {}
+    }
+
+    function loadLocalExampleZhMap() {
+      try {
+        const raw = localStorage.getItem(LOCAL_EXAMPLE_ZH_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveLocalExampleZh(term, exampleZh) {
+      if (!term) return;
+      try {
+        const map = loadLocalExampleZhMap();
+        const key = String(term).toLowerCase();
+        if (exampleZh) {
+          map[key] = exampleZh;
+        } else {
+          delete map[key];
+        }
+        localStorage.setItem(LOCAL_EXAMPLE_ZH_KEY, JSON.stringify(map));
+      } catch {}
+    }
 
     function saveOfflineCache(userId, items) {
       try {
-        localStorage.setItem(OFFLINE_CACHE_KEY, JSON.stringify({ userId, items, savedAt: Date.now() }));
+        localStorage.setItem(
+          OFFLINE_CACHE_KEY,
+          JSON.stringify({ userId, items, savedAt: Date.now() })
+        );
       } catch {}
     }
 
@@ -1178,17 +1422,11 @@
       return null;
     }
 
-
-    const STATUS_LABELS = {
-      new: '未掌握',
-      fuzzy: '模糊',
-      mastered: '已掌握'
-    };
-
     const state = {
       sb: null,
       user: null,
       isSignUp: false,
+      aiConfig: loadAiConfig(),
       items: [],
       filter: 'all',
       searchQuery: '',
@@ -1200,6 +1438,7 @@
       batchMode: false,
       spellConfirmedTerm: '',
       supportsExampleZh: true,
+      warnedExampleZhColumn: false,
       pendingDeleteId: null,
       toastTimer: null
     };
@@ -1270,7 +1509,7 @@
       el.classList.toggle('err', isError);
       el.classList.add('show');
       clearTimeout(state.toastTimer);
-      state.toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      state.toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
     }
 
     function setSyncStatus(mode, label) {
@@ -1278,6 +1517,27 @@
       dot.className = 'sync-dot';
       if (mode !== 'ok') dot.classList.add(mode);
       $('#sync-text').textContent = label;
+    }
+
+    function hasAiApiKey() {
+      return Boolean(state.aiConfig.apiKey && state.aiConfig.apiKey.trim());
+    }
+
+    function updateAiIndicator() {
+      const dot = $('#ai-dot');
+      const label = $('#ai-btn-label');
+      if (!dot || !label) return;
+      if (hasAiApiKey()) {
+        dot.className = 'sync-dot';
+        const shortName = String(state.aiConfig.model || '')
+          .replace(/^models\//, '')
+          .replace(/^gemini-/, '')
+          .slice(0, 14);
+        label.textContent = shortName ? `AI: ${shortName}` : 'AI 已配置';
+      } else {
+        dot.className = 'sync-dot warn';
+        label.textContent = '配置 AI';
+      }
     }
 
     function showAuthNotice(msg, type = 'err') {
@@ -1300,113 +1560,415 @@
       box.className = `notice notice-${type}`;
     }
 
-    async function fetchWithTimeout(url, timeoutMs = 7000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
+    function showAiNotice(msg, type = 'warn') {
+      const box = $('#ai-notice');
+      if (!msg) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.textContent = msg;
+      box.className = `notice notice-${type}`;
+    }
+
+    /* ================= AI Dictionary Engine ================= */
+
+    function detectProvider(apiKey, providerPref) {
+      if (providerPref === 'aistudio' || providerPref === 'vertex') return providerPref;
+      return String(apiKey || '').trim().startsWith('AQ.') ? 'vertex' : 'aistudio';
+    }
+
+    function buildAiEndpoint(cfg, overrideModel, overrideProvider) {
+      const apiKey = String(cfg.apiKey || '').trim();
+      const model = String(overrideModel || cfg.model || DEFAULT_AI_CONFIG.model)
+        .trim()
+        .replace(/^models\//, '');
+      const provider = overrideProvider || detectProvider(apiKey, cfg.provider);
+      const customBase = String(cfg.customBaseUrl || '').trim().replace(/\/+$/, '');
+
+      let path =
+        provider === 'vertex'
+          ? `/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`
+          : `/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+      if (customBase) {
+        if (provider === 'aistudio' && customBase.endsWith('/v1beta')) {
+          path = path.replace(/^\/v1beta/, '');
+        } else if (provider === 'vertex' && customBase.endsWith('/v1')) {
+          path = path.replace(/^\/v1/, '');
+        }
+      }
+
+      const origin = customBase
+        ? customBase
+        : provider === 'vertex'
+          ? 'https://aiplatform.googleapis.com'
+          : 'https://generativelanguage.googleapis.com';
+
+      return {
+        provider,
+        providerLabel: provider === 'vertex' ? 'Vertex AI' : 'Google AI Studio',
+        model,
+        url: `${origin}${path}?key=${encodeURIComponent(apiKey)}`
+      };
+    }
+
+    function extractJsonFromText(rawText) {
+      const cleaned = String(rawText || '')
+        .trim()
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+
       try {
-        return await fetch(url, { signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
+        return JSON.parse(cleaned);
+      } catch {
+        const firstBrace = cleaned.indexOf('{');
+        const lastBrace = cleaned.lastIndexOf('}');
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+        }
+        throw new Error('AI 返回内容不是有效 JSON，请重试或更换模型');
       }
     }
 
-    async function lookupDictionary(term) {
-      const res = await fetchWithTimeout(
-        `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(term)}`
-      );
-      if (!res.ok) return null;
-      const data = await res.json();
-      if (!Array.isArray(data) || !data.length) return null;
+    async function callSingleEndpointJson(promptText, cfg, modelName, providerName, options = {}) {
+      const endpoint = buildAiEndpoint(cfg, modelName, providerName);
+      const isGemma = /^gemma/i.test(endpoint.model);
+      const timeoutMs = options.timeoutMs || 28000;
 
-      const entry = data[0];
-      const phonetic =
-        entry.phonetic ||
-        (Array.isArray(entry.phonetics)
-          ? (entry.phonetics.find((p) => p && p.text) || {}).text
-          : '') ||
-        '';
+      const makeRequest = async (useJsonMode) => {
+        const generationConfig = {
+          temperature: 0.2,
+          maxOutputTokens: options.maxOutputTokens || 2048
+        };
+        if (useJsonMode) {
+          generationConfig.responseMimeType = 'application/json';
+        }
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetch(endpoint.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: promptText }] }],
+              generationConfig
+            }),
+            signal: controller.signal
+          });
+        } finally {
+          clearTimeout(timer);
+        }
+      };
+
+      let res;
+      try {
+        res = await makeRequest(!isGemma && !options.disableJsonMode);
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          const e = new Error('AI 响应超时，请稍后重试');
+          e.fatal = false;
+          throw e;
+        }
+        const e =
+          endpoint.provider === 'vertex' && !cfg.customBaseUrl
+            ? new Error(
+                '网络或跨域（CORS）请求失败：AQ. 开头的密钥在浏览器直连可能受限，请在「AI 设置」改用 AIza 密钥或填写反代地址'
+              )
+            : new Error('网络请求失败，请检查网络连接或反代地址配置');
+        e.fatal = true;
+        throw e;
+      }
+
+      let data = null;
+      try {
+        data = await res.json();
+      } catch {
+        data = null;
+      }
+
+      if (!res.ok) {
+        const apiMsg = String(data?.error?.message || '').trim();
+        if (
+          res.status === 400 &&
+          !isGemma &&
+          !options.disableJsonMode &&
+          /response_mime_type|json mode|structured/i.test(apiMsg)
+        ) {
+          return callSingleEndpointJson(promptText, cfg, modelName, providerName, {
+            ...options,
+            disableJsonMode: true
+          });
+        }
+        if (res.status === 429) {
+          const e = new Error('AI 请求频率受限或免费额度已用尽（429），请稍后再试');
+          e.status = 429;
+          e.fatal = true;
+          throw e;
+        }
+        if (res.status === 404) {
+          const e = new Error(
+            `模型「${endpoint.model}」不可用（404），请在「AI 设置」切换模型或填入自定义模型 ID`
+          );
+          e.status = 404;
+          throw e;
+        }
+        if (res.status === 400 || res.status === 401 || res.status === 403) {
+          const e = new Error(
+            `鉴权或参数错误（${res.status}）：${apiMsg || '请核对 API Key 与接口类型'}`
+          );
+          e.status = res.status;
+          e.fatal = true;
+          throw e;
+        }
+        const e = new Error(apiMsg || `AI 接口返回异常（HTTP ${res.status}）`);
+        e.status = res.status;
+        throw e;
+      }
+
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const nonThought = parts.filter((p) => p && !p.thought && typeof p.text === 'string');
+      const rawText = (nonThought.length ? nonThought : parts)
+        .map((p) => (typeof p?.text === 'string' ? p.text : ''))
+        .join('')
+        .trim();
+
+      if (!rawText) {
+        throw new Error('AI 返回内容为空，请重试');
+      }
+
+      return {
+        parsed: extractJsonFromText(rawText),
+        endpoint
+      };
+    }
+
+    async function callAiJson(promptText, cfg = state.aiConfig, options = {}) {
+      const apiKey = String(cfg.apiKey || '').trim();
+      if (!apiKey) {
+        const e = new Error('尚未配置 AI API Key，请先在右上角「AI 设置」中填写');
+        e.fatal = true;
+        throw e;
+      }
+
+      const modelName = String(cfg.model || DEFAULT_AI_CONFIG.model).trim();
+      const primaryProvider = detectProvider(apiKey, cfg.provider);
+
+      try {
+        return await callSingleEndpointJson(promptText, cfg, modelName, primaryProvider, options);
+      } catch (err) {
+        // 自动识别模式下，若主通道返回 400/401/403/404，自动尝试另一条 Google 官方通道
+        if (
+          cfg.provider === 'auto' &&
+          !cfg.customBaseUrl &&
+          err &&
+          [400, 401, 403, 404].includes(err.status)
+        ) {
+          const altProvider = primaryProvider === 'vertex' ? 'aistudio' : 'vertex';
+          try {
+            return await callSingleEndpointJson(promptText, cfg, modelName, altProvider, options);
+          } catch (altErr) {
+            const combined = new Error(
+              `[${primaryProvider}] ${err.message} | [${altProvider}] ${altErr.message}`
+            );
+            combined.status = altErr.status || err.status;
+            combined.fatal = Boolean(altErr.fatal && err.fatal);
+            throw combined;
+          }
+        }
+        throw err;
+      }
+    }
+
+    function normalizePosLabel(pos) {
+      const p = String(pos || '').trim();
+      if (!p) return '';
+      const lower = p.toLowerCase();
+      const map = {
+        noun: 'n.',
+        verb: 'v.',
+        adjective: 'adj.',
+        adverb: 'adv.',
+        preposition: 'prep.',
+        conjunction: 'conj.',
+        pronoun: 'pron.',
+        interjection: 'interj.',
+        phrase: 'phr.',
+        'phrasal verb': 'phr. v.',
+        n: 'n.',
+        v: 'v.',
+        vt: 'vt.',
+        vi: 'vi.',
+        adj: 'adj.',
+        adv: 'adv.',
+        prep: 'prep.',
+        conj: 'conj.',
+        pron: 'pron.',
+        interj: 'interj.',
+        phr: 'phr.'
+      };
+      return map[lower] || p;
+    }
+
+    function normalizeAiEntry(raw, fallbackTerm, userExample = '') {
+      const obj = raw && typeof raw === 'object' ? raw : {};
+      const valid = obj.valid !== false;
+      const suggestions = Array.isArray(obj.suggestions)
+        ? obj.suggestions
+            .map((w) => cleanTerm(w))
+            .filter((w) => w && w.toLowerCase() !== String(fallbackTerm || '').toLowerCase())
+            .slice(0, 4)
+        : [];
+
+      const meanings = Array.isArray(obj.meanings)
+        ? obj.meanings
+            .map((m) => ({
+              pos: normalizePosLabel(m?.pos),
+              zh: String(m?.zh || '').trim(),
+              en: String(m?.en || '').trim()
+            }))
+            .filter((m) => m.zh || m.en)
+        : [];
 
       const posList = [];
-      let meaningEn = '';
-      let example = '';
-
-      if (Array.isArray(entry.meanings)) {
-        for (const m of entry.meanings) {
-          if (!m || !Array.isArray(m.definitions) || !m.definitions.length) continue;
-          const p = String(m.partOfSpeech || '').trim();
-          if (p && !posList.includes(p)) posList.push(p);
-          if (!meaningEn && m.definitions[0].definition) {
-            meaningEn = m.definitions[0].definition.trim();
-          }
-          if (!example) {
-            const withEx = m.definitions.find((d) => d && d.example);
-            if (withEx) example = withEx.example.trim();
-          }
-        }
+      for (const m of meanings) {
+        if (m.pos && !posList.includes(m.pos)) posList.push(m.pos);
       }
 
-      return { phonetic: phonetic.trim(), pos: posList.join(' / '), meaning_en: meaningEn, example };
-    }
+      const posStr = posList.length
+        ? posList.join(' / ')
+        : String(obj.pos || '').trim();
 
-    async function lookupTranslation(term) {
-      const res = await fetchWithTimeout(
-        `https://api.mymemory.translated.net/get?q=${encodeURIComponent(term)}&langpair=en|zh-CN`
-      );
-      if (!res.ok) return '';
-      const data = await res.json();
-      if (!data || Number(data.responseStatus) !== 200) return '';
-      const text = String(data.responseData?.translatedText || '').trim();
-      if (!text || /MYMEMORY WARNING|INVALID/i.test(text)) return '';
-      if (text.toLowerCase() === term.toLowerCase()) return '';
-      return text.replace(/[。\.]+$/, '').trim();
-    }
+      const meaningZh = meanings.length
+        ? meanings
+            .filter((m) => m.zh)
+            .map((m) => (m.pos ? `${m.pos} ${m.zh}` : m.zh))
+            .join('\n')
+        : String(obj.meaning_zh || '').trim();
 
-    async function lookupSpellingSuggestions(term) {
-      try {
-        const res = await fetchWithTimeout(
-          `https://api.datamuse.com/sug?s=${encodeURIComponent(term)}&max=5`,
-          4500
-        );
-        if (!res.ok) return [];
-        const data = await res.json();
-        if (!Array.isArray(data)) return [];
-        return data
-          .map((x) => String(x?.word || '').trim())
-          .filter((w) => w && w.toLowerCase() !== term.toLowerCase())
-          .slice(0, 4);
-      } catch {
-        return [];
-      }
-    }
+      const meaningEn = meanings.length
+        ? meanings
+            .filter((m) => m.en)
+            .map((m) => (m.pos ? `${m.pos} ${m.en}` : m.en))
+            .join('\n')
+        : String(obj.meaning_en || '').trim();
 
-    async function lookupWordMetadata(term) {
-      const [dictRes, zhRes] = await Promise.allSettled([
-        lookupDictionary(term),
-        lookupTranslation(term)
-      ]);
-      const dict = dictRes.status === 'fulfilled' && dictRes.value ? dictRes.value : null;
-      const zh = zhRes.status === 'fulfilled' ? zhRes.value : '';
-      const example = dict?.example || '';
-      let exampleZh = '';
-      if (example) {
-        try {
-          exampleZh = await lookupTranslation(example);
-        } catch {
-          exampleZh = '';
-        }
-      }
-      const dictFound = Boolean(dict);
-      const suggestions = dictFound ? [] : await lookupSpellingSuggestions(term);
       return {
-        dictFound,
+        valid,
         suggestions,
-        phonetic: dict?.phonetic || '',
-        pos: dict?.pos || '',
-        meaning_en: dict?.meaning_en || '',
-        meaning_zh: zh || '',
-        example,
-        example_zh: exampleZh
+        phonetic: String(obj.phonetic || '').trim(),
+        pos: posStr,
+        meaning_zh: meaningZh,
+        meaning_en: meaningEn,
+        example: String(userExample || obj.example || '').trim(),
+        example_zh: String(obj.example_zh || '').trim()
       };
+    }
+
+    function buildSingleLookupPrompt(term, userExample, forceKeepSpelling) {
+      const exampleRule = userExample
+        ? `用户已提供例句："${userExample}"。请原样保留该句作为 example，并给出自然准确的中文翻译作为 example_zh。`
+        : `请生成 1 句地道、自然、贴近真实语境的英文例句（优先展示核心高频用法）作为 example，并给出流畅准确的中文翻译作为 example_zh。`;
+
+      const spellRule = forceKeepSpelling
+        ? `用户已明确要求保留当前拼写，无论是否为冷僻词、专有名词或外来词，请都将 valid 设为 true 并尽力给出释义。`
+        : `如果输入明显是拼写错误的英文单词（既不是合法单词，也不是短语/习语/缩写/专有名词/文学外来词），请将 valid 设为 false，在 suggestions 中给出 1~4 个最可能的正确拼写；若词条有效（含单词、动词短语、习语、文学外来词等），请将 valid 设为 true，suggestions 为 []。`;
+
+      return `你是一本权威、精炼的英汉学习词典。请查询英文词条："${term}"。
+
+要求：
+1. ${spellRule}
+2. phonetic：给出准确国际音标 IPA。若美音与英音发音有明显差异，写为 "美 /.../ 英 /.../"；若基本一致，直接写 "/.../"。若为较长短语，可给出核心音标或留空 ""。
+3. meanings：列出该词条在现代英语中的【所有常见词性】及对应中文释义，不要遗漏常见词性。数组每项包含：
+   - pos：标准缩写（如 "n."、"v."、"vt."、"vi."、"adj."、"adv."、"prep."、"conj."、"pron."、"interj."、"phr."）
+   - zh：该词性下精炼、准确的中文释义，多个常用义项用中文分号"；"分隔
+   - en：该词性下一句简明英文释义
+4. ${exampleRule}
+5. 仅输出严格合法的 JSON 对象，不要包含任何 Markdown 代码块或额外解释，格式如下：
+{
+  "valid": true,
+  "suggestions": [],
+  "phonetic": "美 /.../ 英 /.../",
+  "meanings": [
+    { "pos": "n.", "zh": "义项1；义项2", "en": "concise English definition" },
+    { "pos": "v.", "zh": "义项1；义项2", "en": "concise English definition" }
+  ],
+  "example": "An authentic English example sentence.",
+  "example_zh": "自然流畅的中文例句翻译。"
+}`;
+    }
+
+    function buildBatchLookupPrompt(terms) {
+      return `你是一本权威、精炼的英汉学习词典。请批量查询以下英文词条列表：
+${JSON.stringify(terms)}
+
+要求：
+1. 必须按原顺序为列表中每一个词条返回一条记录，原样保留 term 字段。
+2. phonetic：准确国际音标 IPA（美英音差异明显时写 "美 /.../ 英 /.../"，一致时写 "/.../"；长短语可留空 ""）。
+3. meanings：列出每个词条的【所有常见词性】，每项含 pos（如 "n."、"v."、"adj."、"phr."）、zh（精炼中文释义，多义项用"；"分隔）、en（简明英文释义）。
+4. example 与 example_zh：提供 1 句自然地道的英文例句及其准确中文翻译。
+5. 若某词条确实无法识别，仍返回该项并将 valid 设为 false。
+6. 仅输出严格合法的 JSON 对象，不要输出任何额外解释，格式如下：
+{
+  "items": [
+    {
+      "term": "原词条",
+      "valid": true,
+      "phonetic": "/.../",
+      "meanings": [
+        { "pos": "n.", "zh": "...", "en": "..." }
+      ],
+      "example": "...",
+      "example_zh": "..."
+    }
+  ]
+}`;
+    }
+
+    async function lookupWordWithAi(term, userExample = '', forceKeepSpelling = false) {
+      const prompt = buildSingleLookupPrompt(term, userExample, forceKeepSpelling);
+      const { parsed } = await callAiJson(prompt, state.aiConfig, {
+        maxOutputTokens: 2048,
+        timeoutMs: 28000
+      });
+      return normalizeAiEntry(parsed, term, userExample);
+    }
+
+    async function lookupBatchWithAi(terms) {
+      const prompt = buildBatchLookupPrompt(terms);
+      const { parsed } = await callAiJson(prompt, state.aiConfig, {
+        maxOutputTokens: 4096,
+        timeoutMs: 45000
+      });
+      const list = Array.isArray(parsed?.items)
+        ? parsed.items
+        : Array.isArray(parsed)
+          ? parsed
+          : [];
+      const byLower = new Map();
+      for (const entry of list) {
+        const key = String(entry?.term || '').trim().toLowerCase();
+        if (key) byLower.set(key, entry);
+      }
+
+      return terms.map((term, idx) => {
+        const matched =
+          byLower.get(term.toLowerCase()) || (list.length === terms.length ? list[idx] : null);
+        return {
+          term,
+          meta: normalizeAiEntry(matched, term, '')
+        };
+      });
+    }
+
+    async function translateExampleOnly(exampleText) {
+      const prompt = `请将下面这句英文例句翻译成自然、地道的简体中文，仅输出 JSON：{"example_zh":"译文"}\n\n英文例句：${exampleText}`;
+      const { parsed } = await callAiJson(prompt, state.aiConfig, {
+        maxOutputTokens: 512,
+        timeoutMs: 18000
+      });
+      return String(parsed?.example_zh || '').trim();
     }
 
     function parseBatchTerms(raw) {
@@ -1426,7 +1988,8 @@
       return result;
     }
 
-    /* Auth Flow */
+    /* ================= Auth Flow ================= */
+
     function toggleAuthMode() {
       state.isSignUp = !state.isSignUp;
       $('#auth-submit').textContent = state.isSignUp ? '注册并登录' : '登录';
@@ -1492,19 +2055,38 @@
       $('#auth-view').classList.add('hidden');
       $('#app-view').classList.remove('hidden');
       $('#user-email').textContent = nextUser.email || '';
+      updateAiIndicator();
 
       if (prevId !== nextUser.id) {
         loadVocab();
       }
     }
 
-    /* Supabase CRUD */
+    /* ================= Supabase CRUD ================= */
+
+    function mergeLocalExampleZh(items) {
+      const map = loadLocalExampleZhMap();
+      return items.map((item) => {
+        if (!item.example_zh && item.term) {
+          const cached = map[String(item.term).toLowerCase()];
+          if (cached) return { ...item, example_zh: cached };
+        }
+        return item;
+      });
+    }
+
+    function notifyMissingExampleZhColumnOnce() {
+      if (state.warnedExampleZhColumn) return;
+      state.warnedExampleZhColumn = true;
+      showToast('已保存（例句翻译暂存本地）；请在 Supabase 执行 SUPABASE_SETUP.sql 补齐 example_zh 列');
+    }
+
     async function loadVocab() {
       if (!state.sb || !state.user) return;
       if (!navigator.onLine) {
         const cached = loadOfflineCache(state.user.id);
         if (cached) {
-          state.items = cached;
+          state.items = mergeLocalExampleZh(cached);
           renderFilterCounts();
           renderList();
         }
@@ -1519,7 +2101,7 @@
           .eq('user_id', state.user.id)
           .order('updated_at', { ascending: false });
         if (error) throw error;
-        state.items = Array.isArray(data) ? data : [];
+        state.items = mergeLocalExampleZh(Array.isArray(data) ? data : []);
         saveOfflineCache(state.user.id, state.items);
         setSyncStatus('ok', '已同步');
         renderFilterCounts();
@@ -1527,7 +2109,7 @@
       } catch (err) {
         const cached = loadOfflineCache(state.user.id);
         if (cached && !state.items.length) {
-          state.items = cached;
+          state.items = mergeLocalExampleZh(cached);
           setSyncStatus('offline', '离线缓存');
           renderFilterCounts();
           renderList();
@@ -1540,6 +2122,10 @@
     }
 
     async function upsertVocabItem(payload) {
+      if (payload.example_zh) {
+        saveLocalExampleZh(payload.term, payload.example_zh);
+      }
+
       const escaped = payload.term.replace(/[%_\\]/g, '\\$&');
       const { data: candidates, error: findErr } = await state.sb
         .from(TABLE_NAME)
@@ -1580,6 +2166,7 @@
             .update(updates)
             .eq('id', existing.id)
             .eq('user_id', state.user.id));
+          if (!updErr) notifyMissingExampleZhColumnOnce();
         }
         if (updErr) throw updErr;
         return { updated: true };
@@ -1605,6 +2192,7 @@
         state.supportsExampleZh = false;
         delete row.example_zh;
         ({ error: insErr } = await state.sb.from(TABLE_NAME).insert(row));
+        if (!insErr) notifyMissingExampleZhColumnOnce();
       }
       if (insErr) throw insErr;
       return { updated: false };
@@ -1627,6 +2215,7 @@
           .eq('id', target.id)
           .eq('user_id', state.user.id);
         if (error) throw error;
+        saveOfflineCache(state.user.id, state.items);
         setSyncStatus('ok', '已同步');
       } catch (err) {
         target.status = prevStatus;
@@ -1647,15 +2236,41 @@
         throw new Error(`词条「${payload.term}」已存在`);
       }
 
+      saveLocalExampleZh(payload.term, payload.example_zh || '');
+
       setSyncStatus('syncing', '同步中…');
-      const { error } = await state.sb
+      const updates = {
+        term: payload.term,
+        phonetic: payload.phonetic,
+        pos: payload.pos,
+        meaning_zh: payload.meaning_zh,
+        meaning_en: payload.meaning_en,
+        example: payload.example,
+        source: payload.source,
+        status: payload.status,
+        updated_at: new Date().toISOString()
+      };
+      if (state.supportsExampleZh) {
+        updates.example_zh = payload.example_zh || '';
+      }
+
+      let { error } = await state.sb
         .from(TABLE_NAME)
-        .update({
-          ...payload,
-          updated_at: new Date().toISOString()
-        })
+        .update(updates)
         .eq('id', id)
         .eq('user_id', state.user.id);
+
+      if (error && 'example_zh' in updates) {
+        state.supportsExampleZh = false;
+        delete updates.example_zh;
+        ({ error } = await state.sb
+          .from(TABLE_NAME)
+          .update(updates)
+          .eq('id', id)
+          .eq('user_id', state.user.id));
+        if (!error) notifyMissingExampleZhColumnOnce();
+      }
+
       if (error) {
         setSyncStatus('error', '同步异常');
         throw error;
@@ -1676,12 +2291,14 @@
       }
       state.items = state.items.filter((item) => String(item.id) !== String(id));
       state.peekedIds.delete(String(id));
+      saveOfflineCache(state.user.id, state.items);
       setSyncStatus('ok', '已同步');
       renderFilterCounts();
       renderList();
     }
 
-    /* Rendering & Filtering */
+    /* ================= Rendering & Filtering ================= */
+
     function getFilteredItems() {
       const q = state.searchQuery.trim().toLowerCase();
       return state.items.filter((item) => {
@@ -1692,7 +2309,8 @@
           String(item.term || '').toLowerCase().includes(q) ||
           String(item.meaning_zh || '').toLowerCase().includes(q) ||
           String(item.meaning_en || '').toLowerCase().includes(q) ||
-          String(item.example || '').toLowerCase().includes(q)
+          String(item.example || '').toLowerCase().includes(q) ||
+          String(item.example_zh || '').toLowerCase().includes(q)
         );
       });
     }
@@ -1707,6 +2325,39 @@
         const span = document.querySelector(`[data-count="${key}"]`);
         if (span) span.textContent = counts[key] ? ` ${counts[key]}` : '';
       }
+    }
+
+    function renderPosTagsHtml(posRaw) {
+      const parts = String(posRaw || '')
+        .split(/[/,，、]+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (!parts.length) return '';
+      return parts.map((p) => `<span class="pos-tag">${escapeHtml(p)}</span>`).join('');
+    }
+
+    function renderMeaningZhHtml(item, isMasked) {
+      const raw = String(item.meaning_zh || '').trim();
+      if (!raw) return '';
+      const id = escapeHtml(item.id);
+      if (isMasked) {
+        return `<div class="meaning-zh masked" data-action="peek" data-id="${id}" title="点击查看中文">点击显示中文释义</div>`;
+      }
+      const lines = raw
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+      if (!lines.length) return '';
+
+      const rows = lines.map((line) => {
+        const m = line.match(POS_LINE_RE);
+        if (m) {
+          return `<div class="meaning-row"><span class="meaning-pos">${escapeHtml(m[1])}</span><span class="meaning-text">${escapeHtml(m[2])}</span></div>`;
+        }
+        return `<div class="meaning-row"><span class="meaning-text">${escapeHtml(line)}</span></div>`;
+      });
+
+      return `<div class="meaning-zh-list">${rows.join('')}</div>`;
     }
 
     function renderList() {
@@ -1731,19 +2382,19 @@
       const id = escapeHtml(item.id);
       const status = STATUS_LABELS[item.status] ? item.status : 'new';
       const isMasked = state.hideChinese && !state.peekedIds.has(String(item.id));
-      const zhHtml = item.meaning_zh
-        ? isMasked
-          ? `<div class="meaning-zh masked" data-action="peek" data-id="${id}" title="点击查看中文">点击显示中文释义</div>`
-          : `<div class="meaning-zh">${escapeHtml(item.meaning_zh)}</div>`
-        : '';
+      const zhHtml = renderMeaningZhHtml(item, isMasked);
 
-      const enHtml = '';
+      const exZhHtml = item.example_zh
+        ? isMasked
+          ? `<div class="example-zh-masked" data-action="peek" data-id="${id}">点击显示例句翻译</div>`
+          : `<div class="example-zh">${escapeHtml(item.example_zh)}</div>`
+        : '';
 
       const exampleHtml =
         item.example || item.example_zh || item.source
           ? `<div class="example-box">${item.example ? escapeHtml(item.example) : ''}${
               item.source ? `<span class="example-source">— ${escapeHtml(item.source)}</span>` : ''
-            }${item.example_zh ? `<div class="example-zh">${escapeHtml(item.example_zh)}</div>` : ''}</div>`
+            }${exZhHtml}</div>`
           : '';
 
       const statusButtons = ['new', 'fuzzy', 'mastered']
@@ -1766,7 +2417,7 @@
                 </svg>
               </button>
               ${item.phonetic ? `<span class="phonetic">${escapeHtml(item.phonetic)}</span>` : ''}
-              ${item.pos ? `<span class="pos-tag">${escapeHtml(item.pos)}</span>` : ''}
+              ${renderPosTagsHtml(item.pos)}
             </div>
             <div class="card-actions">
               <button class="icon-btn" type="button" data-action="edit" data-id="${id}">编辑</button>
@@ -1774,7 +2425,6 @@
             </div>
           </div>
           ${zhHtml}
-          ${enHtml}
           ${exampleHtml}
           <div class="card-foot">
             <div class="status-switch">${statusButtons}</div>
@@ -1784,7 +2434,8 @@
       `;
     }
 
-    /* Search Autocomplete */
+    /* ================= Search Autocomplete ================= */
+
     function renderSuggestions(rawQuery) {
       const listEl = $('#suggest-list');
       const q = rawQuery.trim().toLowerCase();
@@ -1823,14 +2474,15 @@
       }
 
       listEl.innerHTML = ranked
-        .map(
-          (item, idx) => `
+        .map((item, idx) => {
+          const preview = String(item.meaning_zh || item.meaning_en || '').replace(/\s*\r?\n\s*/g, ' | ');
+          return `
             <button class="suggest-item" type="button" role="option" data-suggest-idx="${idx}" data-id="${escapeHtml(item.id)}">
               <span class="suggest-term">${escapeHtml(item.term)}</span>
-              <span class="suggest-zh">${escapeHtml(item.meaning_zh || item.meaning_en || '')}</span>
+              <span class="suggest-zh">${escapeHtml(preview)}</span>
             </button>
-          `
-        )
+          `;
+        })
         .join('');
       listEl.classList.remove('hidden');
     }
@@ -1870,7 +2522,8 @@
       });
     }
 
-    /* Speech */
+    /* ================= Speech ================= */
+
     function speakTerm(term, btnEl) {
       if (!('speechSynthesis' in window)) {
         showToast('当前浏览器不支持语音朗读', true);
@@ -1894,7 +2547,8 @@
       window.speechSynthesis.speak(utter);
     }
 
-    /* Export */
+    /* ================= Export ================= */
+
     function downloadFile(filename, content, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
@@ -1915,17 +2569,20 @@
       const dateStr = formatDate(new Date().toISOString());
 
       if (format === 'json') {
-        const clean = state.items.map(({ term, phonetic, pos, meaning_zh, meaning_en, example, source, status, updated_at }) => ({
-          term,
-          phonetic: phonetic || '',
-          pos: pos || '',
-          meaning_zh: meaning_zh || '',
-          meaning_en: meaning_en || '',
-          example: example || '',
-          source: source || '',
-          status: status || 'new',
-          updated_at: updated_at || ''
-        }));
+        const clean = state.items.map(
+          ({ term, phonetic, pos, meaning_zh, meaning_en, example, example_zh, source, status, updated_at }) => ({
+            term,
+            phonetic: phonetic || '',
+            pos: pos || '',
+            meaning_zh: meaning_zh || '',
+            meaning_en: meaning_en || '',
+            example: example || '',
+            example_zh: example_zh || '',
+            source: source || '',
+            status: status || 'new',
+            updated_at: updated_at || ''
+          })
+        );
         downloadFile(
           `lexcloud-${dateStr}.json`,
           JSON.stringify(clean, null, 2),
@@ -1945,11 +2602,12 @@
           .filter(Boolean)
           .join('  ');
         const body = [head];
-        if (item.meaning_zh) body.push(`中：${item.meaning_zh}`);
-        if (item.meaning_en) body.push(`英：${item.meaning_en}`);
+        if (item.meaning_zh) body.push(`中：\n${item.meaning_zh}`);
+        if (item.meaning_en) body.push(`英：${item.meaning_en.replace(/\r?\n/g, ' | ')}`);
         if (item.example || item.source) {
           body.push(`例：${item.example || ''}${item.source ? ` (${item.source})` : ''}`.trim());
         }
+        if (item.example_zh) body.push(`译：${item.example_zh}`);
         return body.join('\n');
       });
 
@@ -1961,12 +2619,222 @@
       showToast(`已导出 ${state.items.length} 条生词 (TXT)`);
     }
 
-    /* Add Modal */
+    /* ================= AI Settings Modal ================= */
+
+    function renderAiModelSelect(selectedModel) {
+      const sel = $('#ai-model-select');
+      const seen = new Set();
+      const options = [];
+
+      for (const m of BUILTIN_FREE_MODELS) {
+        if (!seen.has(m.id)) {
+          seen.add(m.id);
+          options.push(m);
+        }
+      }
+      for (const m of state.aiConfig.fetchedModels || []) {
+        if (m && m.id && !seen.has(m.id) && isLikelyFreeModelId(m.id)) {
+          seen.add(m.id);
+          options.push({ id: m.id, label: m.label || `${m.id}（免费）` });
+        }
+      }
+
+      sel.innerHTML =
+        options
+          .map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.label)}</option>`)
+          .join('') +
+        '<option value="__custom__">自定义模型 ID…</option>';
+
+      if (selectedModel && seen.has(selectedModel)) {
+        sel.value = selectedModel;
+        $('#ai-custom-model-field').classList.add('hidden');
+        $('#ai-custom-model').value = '';
+      } else if (selectedModel) {
+        sel.value = '__custom__';
+        $('#ai-custom-model-field').classList.remove('hidden');
+        $('#ai-custom-model').value = selectedModel;
+      } else {
+        sel.value = options[0].id;
+        $('#ai-custom-model-field').classList.add('hidden');
+        $('#ai-custom-model').value = '';
+      }
+    }
+
+    function updateKeyBadgePreview() {
+      const key = $('#ai-api-key').value.trim();
+      const providerPref = $('#ai-provider').value;
+      const badge = $('#ai-key-badge');
+      if (!key) {
+        badge.classList.add('hidden');
+        return;
+      }
+      const detected = detectProvider(key, providerPref);
+      const prefixHint = key.startsWith('AQ.')
+        ? 'AQ. 开头 → 优先 Vertex AI 接口'
+        : key.startsWith('AIza')
+          ? 'AIza 开头 → Google AI Studio 接口'
+          : detected === 'vertex'
+            ? '当前使用 Vertex AI 接口'
+            : '当前使用 Google AI Studio 接口';
+      badge.textContent = prefixHint;
+      badge.classList.remove('hidden');
+    }
+
+    function readAiFormConfig() {
+      const selectVal = $('#ai-model-select').value;
+      const model =
+        selectVal === '__custom__'
+          ? $('#ai-custom-model').value.trim() || DEFAULT_AI_CONFIG.model
+          : selectVal;
+      return {
+        apiKey: $('#ai-api-key').value.trim(),
+        model,
+        provider: $('#ai-provider').value,
+        customBaseUrl: $('#ai-base-url').value.trim(),
+        fetchedModels: state.aiConfig.fetchedModels || []
+      };
+    }
+
+    function openAiModal() {
+      showAiNotice('');
+      $('#ai-api-key').type = 'password';
+      $('#toggle-key-vis-btn').textContent = '显示';
+      $('#ai-api-key').value = state.aiConfig.apiKey || '';
+      $('#ai-provider').value = state.aiConfig.provider || 'auto';
+      $('#ai-base-url').value = state.aiConfig.customBaseUrl || '';
+      renderAiModelSelect(state.aiConfig.model);
+      updateKeyBadgePreview();
+      $('#ai-modal').classList.remove('hidden');
+      setTimeout(() => $('#ai-api-key').focus(), 40);
+    }
+
+    function closeAiModal() {
+      $('#ai-modal').classList.add('hidden');
+    }
+
+    async function handleRefreshFreeModels() {
+      const cfg = readAiFormConfig();
+      if (!cfg.apiKey) {
+        showAiNotice('请先填写 API Key 再拉取模型列表。', 'err');
+        return;
+      }
+      const btn = $('#ai-refresh-models-btn');
+      btn.disabled = true;
+      btn.textContent = '拉取中…';
+      showAiNotice('');
+
+      const origin = cfg.customBaseUrl
+        ? cfg.customBaseUrl.replace(/\/+$/, '')
+        : 'https://generativelanguage.googleapis.com';
+      const basePath = origin.endsWith('/v1beta') ? '' : '/v1beta';
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        let res;
+        try {
+          res = await fetch(
+            `${origin}${basePath}/models?key=${encodeURIComponent(cfg.apiKey)}`,
+            { signal: controller.signal }
+          );
+        } finally {
+          clearTimeout(timer);
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        }
+        const freeList = (Array.isArray(data.models) ? data.models : [])
+          .filter(
+            (m) =>
+              Array.isArray(m.supportedGenerationMethods) &&
+              m.supportedGenerationMethods.includes('generateContent')
+          )
+          .map((m) => ({
+            id: String(m.name || '').replace(/^models\//, ''),
+            displayName: String(m.displayName || '')
+          }))
+          .filter((m) => isLikelyFreeModelId(m.id))
+          .map((m) => ({
+            id: m.id,
+            label: m.displayName ? `${m.displayName} (${m.id})` : m.id
+          }));
+
+        if (!freeList.length) {
+          showAiNotice('已连接，但未筛出新的免费模型；可直接在下方选「自定义模型 ID」手动填入。', 'ok');
+        } else {
+          state.aiConfig.fetchedModels = freeList;
+          saveAiConfig(state.aiConfig);
+          renderAiModelSelect(cfg.model);
+          showAiNotice(`已拉取并过滤出 ${freeList.length} 个免费额度模型。`, 'ok');
+        }
+      } catch (err) {
+        const extra = cfg.apiKey.startsWith('AQ.')
+          ? '（AQ. 密钥不支持列表接口，请直接选「自定义模型 ID」填入你实测可用的模型代号并点测试连接）'
+          : '';
+        showAiNotice(`拉取失败：${err.message || '网络异常'}${extra}`, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '拉取模型';
+      }
+    }
+
+    function handleAiSave(e) {
+      e.preventDefault();
+      const cfg = readAiFormConfig();
+      if ($('#ai-model-select').value === '__custom__' && !$('#ai-custom-model').value.trim()) {
+        showAiNotice('请填写自定义模型 ID。', 'err');
+        return;
+      }
+      state.aiConfig = cfg;
+      saveAiConfig(cfg);
+      updateAiIndicator();
+      $('#add-ai-missing').classList.toggle('hidden', hasAiApiKey());
+      closeAiModal();
+      showToast(hasAiApiKey() ? `已保存 AI 配置（${cfg.model}）` : '已清空本设备 AI 密钥');
+    }
+
+    async function handleAiTest() {
+      const cfg = readAiFormConfig();
+      if (!cfg.apiKey) {
+        showAiNotice('请先填写 API Key。', 'err');
+        return;
+      }
+      if ($('#ai-model-select').value === '__custom__' && !$('#ai-custom-model').value.trim()) {
+        showAiNotice('请填写自定义模型 ID。', 'err');
+        return;
+      }
+      const btn = $('#ai-test-btn');
+      btn.disabled = true;
+      btn.textContent = '测试中…';
+      showAiNotice('');
+      const start = performance.now();
+      try {
+        const { endpoint } = await callAiJson(
+          '只返回 JSON：{"ok":true}',
+          cfg,
+          { maxOutputTokens: 128, timeoutMs: 15000 }
+        );
+        const ms = Math.round(performance.now() - start);
+        showAiNotice(
+          `连接成功！接口：${endpoint.providerLabel}，模型：${endpoint.model}（耗时 ${ms}ms）`,
+          'ok'
+        );
+      } catch (err) {
+        showAiNotice(err.message || '连接失败', 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '测试连接';
+      }
+    }
+
+    /* ================= Add Modal ================= */
+
     function toggleManualFields(show) {
       state.manualMode = show;
       $('#manual-fields').classList.toggle('hidden', !show);
       $('#toggle-manual-btn').textContent = show ? '收起手动释义栏' : '展开手动填写音标与释义';
-      $('#add-submit').textContent = show ? '保存生词' : '查询并保存';
+      $('#add-submit').textContent = show ? '保存生词' : 'AI 生成并保存';
     }
 
     function switchAddMode(isBatch) {
@@ -1986,7 +2854,9 @@
       $('#batch-preview').classList.add('hidden');
       $('#batch-progress').classList.add('hidden');
       state.spellConfirmedTerm = '';
-      $('#paste-hint').textContent = '自动清洗多余空格、标点与序号；提交后自动查询音标、中英释义与例句翻译。';
+      $('#paste-hint').textContent =
+        '自动清洗多余空格、标点与序号；提交后由 AI 生成音标、全词性释义、例句及翻译。';
+      $('#add-ai-missing').classList.toggle('hidden', hasAiApiKey());
       toggleManualFields(false);
       switchAddMode(false);
       $('#add-modal').classList.remove('hidden');
@@ -2011,6 +2881,9 @@
           return;
         }
         $('#add-term').value = cleaned;
+        state.spellConfirmedTerm = '';
+        $('#spell-suggestions').classList.add('hidden');
+        $('#force-save-btn').classList.add('hidden');
         $('#paste-hint').textContent =
           cleaned !== raw.trim()
             ? `已从剪贴板清洗为「${cleaned}」`
@@ -2042,52 +2915,60 @@
       let meaningZh = $('#add-zh').value.trim();
       let meaningEn = $('#add-en').value.trim();
       let example = userExample;
+      let exampleZh = $('#add-example-zh').value.trim();
 
       try {
         const hasManualMeaning = Boolean(meaningZh || meaningEn);
-        let exampleZh = '';
 
         if (!hasManualMeaning) {
-          btn.textContent = '正在查询释义与例句翻译…';
-          const meta = await lookupWordMetadata(term);
-          phonetic = phonetic || meta.phonetic;
-          pos = pos || meta.pos;
-          meaningZh = meaningZh || meta.meaning_zh;
-          meaningEn = meaningEn || meta.meaning_en;
-          example = example || meta.example;
-          exampleZh = meta.example_zh || '';
+          if (!hasAiApiKey()) {
+            $('#add-ai-missing').classList.remove('hidden');
+            showAddNotice('请先配置 AI API Key，或展开下方手动填写释义。', 'warn');
+            return;
+          }
 
-          if (!meta.dictFound && state.spellConfirmedTerm.toLowerCase() !== term.toLowerCase()) {
-            $('#add-phonetic').value = phonetic;
-            $('#add-pos').value = pos;
-            $('#add-example').value = example;
-            toggleManualFields(true);
+          const forceSpelling = state.spellConfirmedTerm.toLowerCase() === term.toLowerCase();
+          btn.textContent = 'AI 正在生成释义与例句…';
+          const meta = await lookupWordWithAi(term, userExample, forceSpelling);
+
+          if (!meta.valid && !forceSpelling) {
             const sugBox = $('#spell-suggestions');
-            if (meta.suggestions && meta.suggestions.length) {
-              sugBox.innerHTML = `<div class="hint-text">词典未收录「${escapeHtml(term)}」，疑似拼写建议：</div><div class="spell-chips">${
-                meta.suggestions.map((w) => `<button class="spell-chip" type="button" data-spell="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join('')
+            if (meta.suggestions.length) {
+              sugBox.innerHTML = `<div class="hint-text">检测到「${escapeHtml(term)}」可能拼写有误，建议替换：</div><div class="spell-chips">${
+                meta.suggestions
+                  .map((w) => `<button class="spell-chip" type="button" data-spell="${escapeHtml(w)}">${escapeHtml(w)}</button>`)
+                  .join('')
               }</div>`;
               sugBox.classList.remove('hidden');
             } else {
               sugBox.classList.add('hidden');
             }
             $('#force-save-btn').classList.remove('hidden');
-            showAddNotice('词典未找到该词条，可能是拼写错误；可点选建议纠错，或点“仍要保存此拼写”。', 'err');
+            showAddNotice('AI 判定该词可能拼写有误：可点选上方建议，或点击「仍要保存此拼写」。', 'err');
             return;
           }
+
+          phonetic = phonetic || meta.phonetic;
+          pos = pos || meta.pos;
+          meaningZh = meaningZh || meta.meaning_zh;
+          meaningEn = meaningEn || meta.meaning_en;
+          example = example || meta.example;
+          exampleZh = exampleZh || meta.example_zh;
 
           if (!meaningZh && !meaningEn) {
             $('#add-phonetic').value = phonetic;
             $('#add-pos').value = pos;
             $('#add-example').value = example;
+            $('#add-example-zh').value = exampleZh;
             toggleManualFields(true);
-            showAddNotice('未自动查到该词条的释义，请手动补充中文或英文释义后直接保存。', 'warn');
+            showAddNotice('AI 未返回有效释义，请手动补充后保存。', 'warn');
             $('#add-zh').focus();
             return;
           }
-        } else if (example) {
+        } else if (example && !exampleZh && hasAiApiKey()) {
+          btn.textContent = 'AI 正在翻译例句…';
           try {
-            exampleZh = await lookupTranslation(example);
+            exampleZh = await translateExampleOnly(example);
           } catch {
             exampleZh = '';
           }
@@ -2115,14 +2996,120 @@
         );
       } catch (err) {
         setSyncStatus('error', '同步异常');
-        showAddNotice(`保存失败：${err.message || '请检查网络或表结构'}`, 'err');
+        showAddNotice(`操作失败：${err.message || '请检查 AI 设置或网络'}`, 'err');
       } finally {
         btn.disabled = false;
-        btn.textContent = state.manualMode ? '保存生词' : '查询并保存';
+        btn.textContent = state.manualMode ? '保存生词' : 'AI 生成并保存';
       }
     }
 
-    /* Edit & Delete Modals */
+    async function handleBatchSubmit(e) {
+      e.preventDefault();
+      const terms = parseBatchTerms($('#batch-raw').value);
+      if (!terms.length) {
+        showAddNotice('请输入至少一个英文词条。', 'err');
+        return;
+      }
+      if (!hasAiApiKey()) {
+        $('#add-ai-missing').classList.remove('hidden');
+        showAddNotice('批量导入前请先配置 AI API Key。', 'warn');
+        return;
+      }
+
+      const source = $('#batch-source').value.trim();
+      const btn = $('#batch-submit');
+      const prog = $('#batch-progress');
+      btn.disabled = true;
+      prog.classList.remove('hidden');
+      showAddNotice('');
+
+      const CHUNK_SIZE = 5;
+      let okCount = 0;
+      let failCount = 0;
+      let lastErrMsg = '';
+
+      try {
+        for (let start = 0; start < terms.length; start += CHUNK_SIZE) {
+          if (start > 0) {
+            await new Promise((r) => setTimeout(r, 1200));
+          }
+          const chunk = terms.slice(start, start + CHUNK_SIZE);
+          const end = Math.min(start + CHUNK_SIZE, terms.length);
+          prog.textContent = `AI 正在批量生成第 ${start + 1}–${end} / ${terms.length} 个词条…`;
+
+          let results = [];
+          try {
+            results = await lookupBatchWithAi(chunk);
+          } catch (chunkErr) {
+            lastErrMsg = chunkErr?.message || '';
+            if (chunkErr && chunkErr.fatal) {
+              throw chunkErr;
+            }
+            results = [];
+            for (let i = 0; i < chunk.length; i++) {
+              const t = chunk[i];
+              prog.textContent = `单条补查 ${start + i + 1}/${terms.length}：${t}…`;
+              try {
+                const meta = await lookupWordWithAi(t, '', true);
+                results.push({ term: t, meta });
+              } catch (singleErr) {
+                lastErrMsg = singleErr?.message || lastErrMsg;
+                if (singleErr && singleErr.fatal) {
+                  throw singleErr;
+                }
+                results.push({ term: t, meta: null });
+              }
+              await new Promise((r) => setTimeout(r, 800));
+            }
+          }
+
+          for (const entry of results) {
+            if (!entry.meta || (!entry.meta.meaning_zh && !entry.meta.meaning_en)) {
+              failCount += 1;
+              continue;
+            }
+            try {
+              await upsertVocabItem({
+                term: entry.term,
+                phonetic: entry.meta.phonetic,
+                pos: entry.meta.pos,
+                meaning_zh: entry.meta.meaning_zh,
+                meaning_en: entry.meta.meaning_en,
+                example: entry.meta.example,
+                example_zh: entry.meta.example_zh,
+                source
+              });
+              okCount += 1;
+            } catch (saveErr) {
+              lastErrMsg = saveErr?.message || lastErrMsg;
+              failCount += 1;
+            }
+          }
+        }
+
+        await loadVocab();
+        if (okCount === 0 && failCount > 0 && lastErrMsg) {
+          showAddNotice(`批量导入失败：${lastErrMsg}`, 'err');
+        } else {
+          closeAddModal();
+          showToast(
+            `批量完成：成功 ${okCount} 条${failCount ? `，失败 ${failCount} 条` : ''}`,
+            okCount === 0 && failCount > 0
+          );
+        }
+      } catch (err) {
+        if (okCount > 0) await loadVocab();
+        showAddNotice(
+          `批量处理中断（已成功 ${okCount} 条）：${err.message || '请检查 AI 设置或网络'}`,
+          'err'
+        );
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* ================= Edit & Delete Modals ================= */
+
     function openEditModal(id) {
       const item = state.items.find((x) => String(x.id) === String(id));
       if (!item) return;
@@ -2133,6 +3120,7 @@
       $('#edit-zh').value = item.meaning_zh || '';
       $('#edit-en').value = item.meaning_en || '';
       $('#edit-example').value = item.example || '';
+      $('#edit-example-zh').value = item.example_zh || '';
       $('#edit-source').value = item.source || '';
       $('#edit-status').value = STATUS_LABELS[item.status] ? item.status : 'new';
       $('#edit-modal').classList.remove('hidden');
@@ -2141,6 +3129,39 @@
 
     function closeEditModal() {
       $('#edit-modal').classList.add('hidden');
+    }
+
+    async function handleEditAiGenerate() {
+      const term = cleanTerm($('#edit-term').value);
+      if (!term) {
+        showToast('请先输入英文词条', true);
+        return;
+      }
+      if (!hasAiApiKey()) {
+        showToast('请先配置 AI API Key', true);
+        openAiModal();
+        return;
+      }
+      const btn = $('#edit-ai-btn');
+      const prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '生成中…';
+      try {
+        const existingExample = $('#edit-example').value.trim();
+        const meta = await lookupWordWithAi(term, existingExample, true);
+        if (meta.phonetic) $('#edit-phonetic').value = meta.phonetic;
+        if (meta.pos) $('#edit-pos').value = meta.pos;
+        if (meta.meaning_zh) $('#edit-zh').value = meta.meaning_zh;
+        if (meta.meaning_en) $('#edit-en').value = meta.meaning_en;
+        if (meta.example) $('#edit-example').value = meta.example;
+        if (meta.example_zh) $('#edit-example-zh').value = meta.example_zh;
+        showToast('AI 已补全音标、全词性与例句翻译，确认后点击保存');
+      } catch (err) {
+        showToast(`AI 生成失败：${err.message || '请检查配置'}`, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
     }
 
     async function handleEditSubmit(e) {
@@ -2161,6 +3182,7 @@
           meaning_zh: $('#edit-zh').value.trim(),
           meaning_en: $('#edit-en').value.trim(),
           example: $('#edit-example').value.trim(),
+          example_zh: $('#edit-example-zh').value.trim(),
           source: $('#edit-source').value.trim(),
           status: $('#edit-status').value
         });
@@ -2202,12 +3224,18 @@
       }
     }
 
-    /* Events */
+    /* ================= Events ================= */
+
     function bindEvents() {
       $('#auth-form').addEventListener('submit', handleAuthSubmit);
       $('#auth-mode-toggle').addEventListener('click', toggleAuthMode);
       $('#logout-btn').addEventListener('click', handleLogout);
       $('#sync-btn').addEventListener('click', loadVocab);
+      $('#ai-settings-btn').addEventListener('click', openAiModal);
+      $('#open-ai-from-add').addEventListener('click', () => {
+        closeAddModal();
+        openAiModal();
+      });
 
       const searchInput = $('#search-input');
       searchInput.addEventListener('input', () => {
@@ -2297,8 +3325,11 @@
       $('#cancel-batch-btn').addEventListener('click', closeAddModal);
       $('#force-save-btn').addEventListener('click', () => {
         state.spellConfirmedTerm = cleanTerm($('#add-term').value);
+        $('#spell-suggestions').classList.add('hidden');
+        $('#force-save-btn').classList.add('hidden');
         $('#add-form').requestSubmit();
       });
+
       $('#spell-suggestions').addEventListener('click', (e) => {
         const chip = e.target.closest('[data-spell]');
         if (!chip) return;
@@ -2309,6 +3340,7 @@
         showAddNotice('');
         $('#add-form').requestSubmit();
       });
+
       $('#batch-format-btn').addEventListener('click', () => {
         const terms = parseBatchTerms($('#batch-raw').value);
         const box = $('#batch-preview');
@@ -2319,48 +3351,8 @@
         box.textContent = `已格式化 ${terms.length} 个词条：${terms.join(' · ')}`;
         box.classList.remove('hidden');
       });
-      $('#batch-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const terms = parseBatchTerms($('#batch-raw').value);
-        if (!terms.length) {
-          showAddNotice('请输入至少一个英文词条。', 'err');
-          return;
-        }
-        const source = $('#batch-source').value.trim();
-        const btn = $('#batch-submit');
-        const prog = $('#batch-progress');
-        btn.disabled = true;
-        prog.classList.remove('hidden');
-        showAddNotice('');
 
-        let okCount = 0;
-        let missCount = 0;
-        for (let i = 0; i < terms.length; i++) {
-          const t = terms[i];
-          prog.textContent = `正在处理 ${i + 1}/${terms.length}：${t}…`;
-          try {
-            const meta = await lookupWordMetadata(t);
-            if (!meta.dictFound && !meta.meaning_zh) missCount += 1;
-            await upsertVocabItem({
-              term: t,
-              phonetic: meta.phonetic,
-              pos: meta.pos,
-              meaning_zh: meta.meaning_zh,
-              meaning_en: meta.meaning_en,
-              example: meta.example,
-              example_zh: meta.example_zh,
-              source
-            });
-            okCount += 1;
-          } catch {
-            missCount += 1;
-          }
-        }
-        await loadVocab();
-        btn.disabled = false;
-        closeAddModal();
-        showToast(`批量完成：成功 ${okCount} 条${missCount ? `（${missCount} 条未查到词典）` : ''}`);
-      });
+      $('#batch-form').addEventListener('submit', handleBatchSubmit);
 
       $('#open-add-btn').addEventListener('click', openAddModal);
       $('#close-add-btn').addEventListener('click', closeAddModal);
@@ -2369,6 +3361,12 @@
       $('#toggle-manual-btn').addEventListener('click', () => toggleManualFields(!state.manualMode));
       $('#add-form').addEventListener('submit', handleAddSubmit);
 
+      $('#add-term').addEventListener('input', () => {
+        state.spellConfirmedTerm = '';
+        $('#spell-suggestions').classList.add('hidden');
+        $('#force-save-btn').classList.add('hidden');
+      });
+
       $('#add-term').addEventListener('paste', (e) => {
         const pasted = e.clipboardData?.getData('text');
         if (!pasted) return;
@@ -2376,26 +3374,48 @@
         if (cleaned) {
           e.preventDefault();
           $('#add-term').value = cleaned;
+          state.spellConfirmedTerm = '';
           $('#paste-hint').textContent =
             cleaned !== pasted.trim()
               ? `已自动清洗为「${cleaned}」`
-              : '自动清洗多余空格、标点与序号；提交后自动查询音标与中英释义。';
+              : '自动清洗多余空格、标点与序号；提交后由 AI 生成音标、全词性释义、例句及翻译。';
         }
       });
 
       $('#close-edit-btn').addEventListener('click', closeEditModal);
       $('#cancel-edit-btn').addEventListener('click', closeEditModal);
+      $('#edit-ai-btn').addEventListener('click', handleEditAiGenerate);
       $('#edit-form').addEventListener('submit', handleEditSubmit);
+
+      $('#close-ai-btn').addEventListener('click', closeAiModal);
+      $('#cancel-ai-btn').addEventListener('click', closeAiModal);
+      $('#ai-form').addEventListener('submit', handleAiSave);
+      $('#ai-test-btn').addEventListener('click', handleAiTest);
+      $('#ai-refresh-models-btn').addEventListener('click', handleRefreshFreeModels);
+      $('#ai-api-key').addEventListener('input', updateKeyBadgePreview);
+      $('#ai-provider').addEventListener('change', updateKeyBadgePreview);
+      $('#ai-model-select').addEventListener('change', () => {
+        const isCustom = $('#ai-model-select').value === '__custom__';
+        $('#ai-custom-model-field').classList.toggle('hidden', !isCustom);
+        if (isCustom) setTimeout(() => $('#ai-custom-model').focus(), 30);
+      });
+      $('#toggle-key-vis-btn').addEventListener('click', () => {
+        const inp = $('#ai-api-key');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        $('#toggle-key-vis-btn').textContent = show ? '隐藏' : '显示';
+      });
 
       $('#close-delete-btn').addEventListener('click', closeDeleteModal);
       $('#cancel-delete-btn').addEventListener('click', closeDeleteModal);
       $('#confirm-delete-btn').addEventListener('click', confirmDelete);
 
-      ['#add-modal', '#edit-modal', '#delete-modal'].forEach((sel) => {
+      ['#add-modal', '#edit-modal', '#ai-modal', '#delete-modal'].forEach((sel) => {
         $(sel).addEventListener('click', (e) => {
           if (e.target !== $(sel)) return;
           if (sel === '#add-modal') closeAddModal();
           else if (sel === '#edit-modal') closeEditModal();
+          else if (sel === '#ai-modal') closeAiModal();
           else closeDeleteModal();
         });
       });
@@ -2404,6 +3424,7 @@
         if (e.key !== 'Escape') return;
         closeAddModal();
         closeEditModal();
+        closeAiModal();
         closeDeleteModal();
       });
 
@@ -2418,6 +3439,7 @@
     async function init() {
       registerServiceWorker();
       bindEvents();
+      updateAiIndicator();
 
       state.sb = initSupabase();
       if (!state.sb) {
